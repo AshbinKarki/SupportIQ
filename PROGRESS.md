@@ -18,3 +18,8 @@ Phase 1 checkpoint: knowledge.py ingests synthetic Markdown with versioned conte
 - Escalation requests persist a proposed team without routing the ticket. An explicit authenticated requester decision gates the transition; duplicate decisions do not duplicate events. Resolving a ticket cancels pending approval. This is requester consent, not supervisor RBAC.
 - Pre-change: 7/7 isolated unittest methods passed. Post-change: 9/9 passed, including restart/replay, separation of users, premature decisions and owner-approved routing. Modified tickets.py, support.py, api.py, Home.py and API integration tests.
 - Limitations: one conversation per principal; a new anonymous browser session does not recover the old identity. Next: versioned database migrations with legacy adoption, then retrieval and provider integration.
+
+### Database migration milestone
+- Startup now uses a transactional Alembic upgrade shared by both entry points. The first frozen revision creates missing tables, checks the mapped schema, and adopts populated legacy tables without resetting them. SQLite foreign keys are enabled outside a transaction on every service connection.
+- 10/10 unittest methods passed in the isolated venv, including two successive upgrades of a populated pre-chat database. PostgreSQL live validation is still pending. Files: database.py, migrations/, tickets.py, tests/test_migrations.py.
+- Local Ollama already serves a 768-dimensional embedding for a smoke query with nomic-embed-text. Next: index versioned chunks and benchmark local semantic lookup against lexical retrieval.

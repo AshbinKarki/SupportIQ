@@ -5,6 +5,8 @@ import secrets
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from database import upgrade
+
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy import JSON, create_engine, event, select, update
 from sqlalchemy.exc import IntegrityError
@@ -70,7 +72,7 @@ class TicketStore:
                     connection.execute("PRAGMA foreign_keys=ON")
                 finally:
                     connection.autocommit = previous
-        Base.metadata.create_all(self.engine)
+        upgrade(self.engine)
 
     def new_session(self):
         token = secrets.token_urlsafe(32)
