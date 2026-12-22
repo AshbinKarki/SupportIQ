@@ -41,3 +41,11 @@ The default remains deterministic lexical retrieval with no network dependency. 
 Set SUPPORTIQ_PROVIDER=ollama and SUPPORTIQ_CHAT_MODEL to an installed instruction model to enable evidence selection. Tested qwen2.5:0.5b on CPU. An invalid response or unavailable provider is explicitly labeled, and source text remains available. For the optional Groq adapter use SUPPORTIQ_PROVIDER=groq, a free-tier model ID and GROQ_API_KEY in the process environment only. [Groq free-plan rate limits](https://console.groq.com/docs/rate-limits) vary by model and organization. No paid fallback; no hosted credential used in verification. Use fictional inputs only. Extraction uses a validated complete JSON response rather than streaming partial JSON to the UI.
 
 The sidebar also exposes knowledge browsing, owner-scoped support analytics, the measured ML and retrieval reports, project overview, and system architecture. Priority comes from the requester's reported impact, **not** an ML confidence score. If the locally trained baseline is absent, new tickets remain unclassified.
+
+## Containerized local demo
+
+On a free local Docker installation, set SUPPORTIQ_DB_PASSWORD to a fresh alphanumeric password in your terminal environment. Run docker compose up --build from the repository root, then visit http://localhost:8501 (desk) or http://localhost:8000/docs (API). Both services share a project PostgreSQL volume. docker compose stop stops the local services without deleting data. No external host, account, or paid service is necessary. The image excludes training records, model weights, SQLite databases and local secrets; category suggestions are unavailable unless a trusted local model is supplied.
+
+### Evaluation commands
+
+Run python -m evaluation.contracts for the 168 combinations of ticket lifecycle state, principal and action; python -m evaluation.workflows for 36 diagnostic, follow-up and source-grounding checks. [Contract results](artifacts/contracts.json) and [workflow results](artifacts/workflow.json) contain individual expectations, outcomes and timings. These are scripted cases, not independent employee incidents. An additional 28 retrieval queries are compared across four modes; do not count reruns as new scenarios.

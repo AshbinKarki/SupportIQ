@@ -1,0 +1,428 @@
+{
+  "split": "evaluation",
+  "mode": "offline lexical",
+  "cases": [
+    {
+      "question": "VPN status?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 37.55
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 16.37
+    },
+    {
+      "question": "Is the vpn operational?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 19.73
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 21.23
+    },
+    {
+      "question": "VPN outage reported",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 18.46
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 16.62
+    },
+    {
+      "question": "Is VPN still down?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 17.06
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "vpn",
+      "expected_source": "",
+      "expected_answer_contains": "degraded",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 16.85
+    },
+    {
+      "question": "email outage?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 22.8
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 18.62
+    },
+    {
+      "question": "Current status of email",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 24.74
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 19.46
+    },
+    {
+      "question": "Is email down now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 19.93
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 19.33
+    },
+    {
+      "question": "Email operational?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 17.12
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "email",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 18.45
+    },
+    {
+      "question": "Wireless status please",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 20.19
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 17.15
+    },
+    {
+      "question": "Is wireless operational?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 19.52
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 17.53
+    },
+    {
+      "question": "Wireless outage",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 18.59
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 20.39
+    },
+    {
+      "question": "Wireless down?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 15.45
+    },
+    {
+      "question": "What is its status now?",
+      "expected_tool": "check_service_status",
+      "expected_topic": "wireless",
+      "expected_source": "",
+      "expected_answer_contains": "operational",
+      "actual_tool": "check_service_status",
+      "actual_citations": [],
+      "passed": true,
+      "ms": 17.72
+    },
+    {
+      "question": "My account is locked after repeated sign-in attempts",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "account",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "account.md@v1"
+      ],
+      "passed": true,
+      "ms": 24.36
+    },
+    {
+      "question": "Outlook mail appears only in webmail",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "email",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "email.md@v1"
+      ],
+      "passed": true,
+      "ms": 20.55
+    },
+    {
+      "question": "What should an incident escalation record contain?",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "escalation",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "escalation.md@v1"
+      ],
+      "passed": true,
+      "ms": 17.86
+    },
+    {
+      "question": "External monitor blank with power light on",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "hardware",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "hardware.md@v1"
+      ],
+      "passed": true,
+      "ms": 20.69
+    },
+    {
+      "question": "Low disk space on Linux desktop",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "linux",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "linux.md@v1"
+      ],
+      "passed": true,
+      "ms": 22.14
+    },
+    {
+      "question": "Should I deny unrequested MFA prompts?",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "mfa",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "mfa.md@v1"
+      ],
+      "passed": true,
+      "ms": 22.67
+    },
+    {
+      "question": "Wi-Fi disconnects but wired access works",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "network",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "network.md@v1"
+      ],
+      "passed": true,
+      "ms": 26.64
+    },
+    {
+      "question": "I forgot my password; where is recovery?",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "password",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "password.md@v1"
+      ],
+      "passed": true,
+      "ms": 19.25
+    },
+    {
+      "question": "Can I attach customer records to a ticket?",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "policy",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "policy.md@v1"
+      ],
+      "passed": true,
+      "ms": 19.05
+    },
+    {
+      "question": "New application missing from the software catalog",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "software",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "software.md@v1"
+      ],
+      "passed": true,
+      "ms": 18.67
+    },
+    {
+      "question": "VPN client error when connecting",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "vpn",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "vpn.md@v1"
+      ],
+      "passed": true,
+      "ms": 20.9
+    },
+    {
+      "question": "Windows update fails with a KB number",
+      "expected_tool": "search_knowledge_base",
+      "expected_topic": "",
+      "expected_source": "windows",
+      "expected_answer_contains": "",
+      "actual_tool": "search_knowledge_base",
+      "actual_citations": [
+        "windows.md@v1"
+      ],
+      "passed": true,
+      "ms": 19.91
+    }
+  ],
+  "passed": 36,
+  "total": 36
+}

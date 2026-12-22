@@ -1,0 +1,38 @@
+name: supportiq
+x-runtime: &runtime
+  build: .
+  image: supportiq-local
+  environment:
+    DATABASE_URL: postgresql+psycopg://supportiq:${SUPPORTIQ_DB_PASSWORD:?Set a local alphanumeric database password}@db:5432/supportiq
+    SUPPORTIQ_KB_PATH: /state/knowledge.sqlite
+  volumes:
+    - knowledge:/state
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: supportiq
+      POSTGRES_USER: supportiq
+      POSTGRES_PASSWORD: ${SUPPORTIQ_DB_PASSWORD:?Set a local alphanumeric database password}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportiq -d supportiq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  ui:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:8501:8501"
+  api:
+    <<: *runtime
+    command: ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+volumes:
+  knowledge:
+  postgres:
