@@ -1,7 +1,7 @@
-﻿from contextlib import closing
-import sqlite3
+﻿import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from knowledge import ingest, search
@@ -48,3 +48,23 @@ class KnowledgeTest(unittest.TestCase):
             self.assertFalse(search(db, "What is the cafeteria menu?"))
             self.assertEqual(search(db, "Unexpected MFA prompts")[0][1], "mfa.md@v1")
             self.assertEqual(search(db, "Outlook sync")[0][1], "email.md@v1")
+
+    def test_pdf_runbook(self):
+        from pypdf import PdfWriter
+        from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+        with tempfile.TemporaryDirectory() as folder, closing(sqlite3.connect(":memory:")) as db:
+            root = Path(folder)
+            writer = PdfWriter()
+            page = writer.add_blank_page(width=200, height=100)
+            font = DictionaryObject({NameObject("/Type"): NameObject("/Font"),
+                                     NameObject("/Subtype"): NameObject("/Type1"),
+                                     NameObject("/BaseFont"): NameObject("/Helvetica")})
+            page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({
+                NameObject("/F1"): font})})
+            stream = DecodedStreamObject()
+            stream.set_data(b"BT /F1 10 Tf 10 50 Td (Printer queue) Tj ET")
+            page[NameObject("/Contents")] = writer._add_object(stream)
+            writer.write(root / "printer.pdf")
+            ingest(db, root)
+            self.assertEqual(search(db, "printer")[0][1:], ("printer.pdf@v1", "Printer queue"))

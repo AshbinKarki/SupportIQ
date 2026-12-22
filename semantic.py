@@ -81,14 +81,15 @@ class SemanticIndex:
                                    [(self.digest, path, version, start + i, p, v.tobytes())
                                     for i, (p, v) in enumerate(zip(batch, vectors, strict=True))])
 
-    def query(self, db, question, mode):
+    def query(self, db, question, mode, document=None):
         if mode not in {"dense", "hybrid", "rerank"}:
             raise ValueError("Unknown retrieval mode")
         query = self.embed(["search_query: " + question])[0]
         best = {}
         for path, version, n, passage, blob in db.execute("""SELECT v.path,v.version,v.n,v.passage,v.vector
                 FROM vectors v JOIN current_index c ON c.path=v.path AND c.version=v.version
-                WHERE v.digest=? ORDER BY v.path,v.n""", (self.digest,)):
+                WHERE v.digest=? AND (? IS NULL OR v.path=?) ORDER BY v.path,v.n""",
+                (self.digest, document, document)):
             doc = f"{path}@v{version}"
             cosine = float(query @ np.frombuffer(blob, dtype=np.float32))
             if doc not in best or cosine > best[doc][0]:
@@ -96,7 +97,7 @@ class SemanticIndex:
         dense = sorted(best, key=lambda d: -best[d][0])
         candidates = [d for d in dense if best[d][0] >= 0.55][:10]
         if mode != "dense":
-            lexical = [ref for _, ref, _ in search(db, question) if ref in best]
+            lexical = [ref for _, ref, _ in search(db, question, document) if ref in best]
             scores = {}
             for ranking in (lexical, candidates):
                 for rank, doc in enumerate(ranking, 1):

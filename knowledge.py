@@ -1,18 +1,14 @@
 ﻿"""Ingest a trusted local runbook directory and search its current versions offline."""
-from contextlib import closing
 import argparse
 import hashlib
 import re
 import sqlite3
+from contextlib import closing
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "data" / "knowledge_base"
-STOP_WORDS = set("""
-a an and are as at be can could did do does for from how i in is it me my of on
-or our should that the their this to was what when where which who why will with
-would you your have has not work working please help about
-""".split())
+STOP_WORDS = {"a", "an", "and", "are", "as", "at", "be", "can", "could", "did", "do", "does", "for", "from", "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "our", "should", "that", "the", "their", "this", "to", "was", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your", "have", "has", "not", "work", "working", "please", "help", "about"}
 
 
 class VisibleText(HTMLParser):
@@ -91,14 +87,22 @@ def ingest(db, folder):
         db.executemany("DELETE FROM current_index WHERE path=?", [(name,) for name in indexed])
 
 
-def search(db, query):
+def search(db, query, document=None):
     terms = [t for t in re.findall(r"[^\W_]+", query.casefold()) if t not in STOP_WORDS]
     expression = " OR ".join(f'"{term}"' for term in dict.fromkeys(terms[:48]))
     if not expression:
         return []
     rows = db.execute("""SELECT bm25(current_index, 0, 0, 4, 1), path, version, body
-        FROM current_index WHERE current_index MATCH ? ORDER BY 1, path LIMIT 5""", (expression,))
-    return [(-rank, f"{path}@v{version}", body) for rank, path, version, body in rows]
+        FROM current_index WHERE current_index MATCH ? AND (? IS NULL OR path=?)
+        ORDER BY 1, path""", (expression, document, document))
+    hits, seen = [], set()
+    for rank, path, version, body in rows:
+        if body not in seen:
+            hits.append((-rank, f"{path}@v{version}", body))
+            seen.add(body)
+        if len(hits) == 5:
+            break
+    return hits
 
 
 if __name__ == "__main__":

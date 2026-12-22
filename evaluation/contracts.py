@@ -8,6 +8,7 @@ from time import perf_counter
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+
 from api import app
 from security import RateWindow
 

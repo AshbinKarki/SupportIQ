@@ -1,6 +1,6 @@
 ﻿"""Persist reported impact, rule-based priority and model suggestions."""
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 revision = "0002_triage"
 down_revision = "0001_support"

@@ -1,9 +1,9 @@
-﻿import sqlite3
-import tempfile
+﻿import tempfile
 import unittest
 from pathlib import Path
 
 from sqlalchemy import create_engine
+
 from tickets import Account, Base, Ticket, TicketEvent, TicketStore
 
 

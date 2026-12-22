@@ -2,8 +2,9 @@
 import re
 from typing import TypedDict
 
-from providers import EvidenceProvider
 from langgraph.graph import END, START, StateGraph
+
+from providers import EvidenceProvider
 
 SERVICES = {"vpn": "degraded", "email": "operational", "wireless": "operational"}
 

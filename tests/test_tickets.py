@@ -28,3 +28,22 @@ class TicketTests(unittest.TestCase):
                 self.assertEqual(store.history(user, created["id"]), ["Created", "Resolved by requester"])
             finally:
                 store.engine.dispose()
+
+    def test_concurrent_replays_return_one_ticket(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        with tempfile.TemporaryDirectory() as directory:
+            store = TicketStore("sqlite:///" + (Path(directory) / "tickets.db").as_posix())
+            try:
+                owner = store.new_session()
+                barrier = Barrier(4)
+                def replay(_):
+                    barrier.wait(timeout=10)
+                    return store.create(owner, "one-request", "Synthetic network ticket")["id"]
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    ids = list(pool.map(replay, range(4)))
+                self.assertEqual(len(set(ids)), 1)
+                self.assertEqual(store.history(owner, ids[0]), ["Created"])
+            finally:
+                store.engine.dispose()

@@ -2,18 +2,32 @@
 import hashlib
 import re
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
+
+from sqlalchemy import (
+    JSON,
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    create_engine,
+    event,
+    func,
+    select,
+    update,
+)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import DeclarativeBase, Session
+from sqlalchemy.pool import NullPool
 
 from database import upgrade
 from providers import redact
 from triage import IMPACT_PRIORITY, category
-
-from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy import func, JSON, create_engine, event, select, update
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.pool import NullPool
-from sqlalchemy.orm import DeclarativeBase, Session
 
 
 class Base(DeclarativeBase):
@@ -49,7 +63,7 @@ class TicketEvent(Base):
     id = Column(Integer, primary_key=True)
     ticket_id = Column(ForeignKey("tickets.id"), nullable=False, index=True)
     description = Column(Text, nullable=False)
-    created = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
 
 class ChatTurn(Base):
@@ -82,7 +96,7 @@ class ToolRun(Base):
     tool = Column(String(40), nullable=False)
     outcome = Column(String(24), nullable=False)
     elapsed_ms = Column(Float, nullable=False)
-    created = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    created = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC))
 
 
 class TicketStore:
@@ -127,7 +141,7 @@ class TicketStore:
         if not 1 <= len(subject) <= 240 or not 1 <= len(request_id) <= 80:
             raise ValueError("Invalid subject or request ID")
         with Session(self.engine) as db, db.begin():
-            owner = self._owner(db, token)
+            owner = self._locked_owner(db, token)
             ticket = Ticket(id=str(uuid4()), owner=owner, request_id=request_id, subject=subject)
             try:
                 with db.begin_nested():

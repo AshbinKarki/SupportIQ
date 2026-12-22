@@ -140,6 +140,7 @@ class EntryPoints(unittest.TestCase):
 
     def test_analyst_role_and_redaction(self):
         from sqlalchemy.orm import Session
+
         from tickets import AccountRole
 
         with TestClient(app) as client:
@@ -155,3 +156,26 @@ class EntryPoints(unittest.TestCase):
                                                         "request_id": "scrub"}).raise_for_status()
             self.assertEqual(client.get(summary, headers=auth).json(), {"tickets_by_status": {"open": 1}})
             self.assertNotIn("example.invalid", client.get("/tickets", headers=auth).text)
+
+    def test_document_filter_and_archived_citation(self):
+        import sqlite3
+        from contextlib import closing
+
+        from knowledge import ingest
+
+        with TestClient(app) as client, tempfile.TemporaryDirectory() as folder:
+            source = Path(folder)
+            for name in ("a.txt", "b.txt"):
+                (source / name).write_text("Printer queue instructions")
+            with closing(sqlite3.connect(app.state.support.kb_path)) as db:
+                ingest(db, source)
+                unfiltered = client.post("/knowledge/search", json={"question": "Printer"}).json()["evidence"]
+                self.assertEqual(len(unfiltered), 1)
+                result = client.post("/knowledge/search", json={"question": "Printer", "document": "b.txt"})
+                self.assertEqual(result.json()["evidence"][0]["citation"], "b.txt@v1")
+                (source / "b.txt").write_text("Changed policy")
+                ingest(db, source)
+            archived = client.get("/knowledge/citation", params={"reference": "b.txt@v1#chunk-1"}).json()
+            self.assertFalse(archived["current"])
+            self.assertEqual(archived["excerpt"], "Printer queue instructions")
+            self.assertEqual(client.get("/knowledge/citation", params={"reference": "b.txt@v2#chunk-2"}).status_code, 404)

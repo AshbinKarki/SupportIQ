@@ -25,9 +25,10 @@ def knowledge_base(desk):
         selection = st.selectbox("Browse a runbook", catalog, format_func=lambda d: d["title"])
         st.text(selection["body"])
         st.caption(f"{selection['document']}@v{selection['version']} · SHA-256: {selection['digest']}")
+    scope = st.checkbox("Restrict lookup to the selected runbook") if catalog else False
     query = st.text_input("Test retrieval", max_chars=2000)
     if query.strip():
-        hits = desk.lookup(query)
+        hits = desk.lookup(query, selection["document"] if scope else None)
         if not hits:
             st.info("No matching evidence.")
         for hit in hits:

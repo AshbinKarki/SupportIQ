@@ -4,7 +4,6 @@ from time import perf_counter
 from typing import Literal
 from uuid import UUID
 
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from triage import category

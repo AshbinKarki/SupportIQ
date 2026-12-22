@@ -5,8 +5,8 @@ from collections import OrderedDict, deque
 from threading import Lock
 from time import monotonic
 
-from starlette.responses import JSONResponse
 from opentelemetry import trace
+from starlette.responses import JSONResponse
 
 log = logging.getLogger("supportiq.requests")
 tracer = trace.get_tracer("supportiq")

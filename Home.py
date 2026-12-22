@@ -39,7 +39,10 @@ if view == "Support chat":
             reply += "\n\nSource: " + ", ".join(turn["citations"])
         if turn.get("provider_status"):
             reply += "\nInference: " + turn["provider"] + " · " + turn["provider_status"]
-        st.chat_message("assistant").text(reply + "\nTool: " + turn["tool"])
+        trace = turn["tool"]
+        if "elapsed_ms" in turn:
+            trace += f" · {turn['tool_status']} · turn {turn['elapsed_ms']:.1f} ms"
+        st.chat_message("assistant").text(reply + "\nTool: " + trace)
 elif view == "My tickets":
     st.title("My tickets")
     with st.form("new", clear_on_submit=True):

@@ -7,8 +7,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 from starlette.responses import JSONResponse
 
-from support import Support
 from security import Forbidden, RequestBoundary
+from support import Support
 
 
 @asynccontextmanager
@@ -59,9 +59,18 @@ def session():
     return {"token": app.state.support.tickets.new_session()}
 
 
+class KnowledgeQuery(Question):
+    document: str | None = Field(default=None, min_length=1, max_length=255)
+
+
+@app.get("/knowledge/citation")
+def citation(reference: str):
+    return app.state.support.citation(reference)
+
+
 @app.post("/knowledge/search")
-def lookup(data: Question):
-    return {"mode": "offline-keyword" if app.state.support.mode == "lexical" else app.state.support.mode, "evidence": app.state.support.lookup(data.question)}
+def lookup(data: KnowledgeQuery):
+    return {"mode": "offline-keyword" if app.state.support.mode == "lexical" else app.state.support.mode, "evidence": app.state.support.lookup(data.question, data.document)}
 
 
 @app.post("/tickets")

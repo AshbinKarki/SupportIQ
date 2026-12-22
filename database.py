@@ -1,5 +1,6 @@
 ﻿"""Upgrade the service schema before accepting requests."""
 from pathlib import Path
+
 from alembic import command
 from alembic.config import Config
 
