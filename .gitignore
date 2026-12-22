@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.sqlite*
+.pytest_cache/
+data/raw/
+artifacts/models/

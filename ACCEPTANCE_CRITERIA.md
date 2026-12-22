@@ -1,0 +1,1 @@
+Use PROJECT_SPEC.md sections 17 and 24. A passing feature requires execution evidence through its normal entry point. Report missed targets rather than adjusting held-out data. Release requires reproducible installation, verified owner isolation, approval enforcement, cited answers, and measured evaluation output.

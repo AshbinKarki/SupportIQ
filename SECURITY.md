@@ -1,0 +1,1 @@
+Only fictional accounts and services belong in the public demo. Bind principals on the server, never trust identity in model arguments, and scope queries to the principal. Do not send raw credentials or unrestricted shell commands to tools. No public deployment has been authorized.

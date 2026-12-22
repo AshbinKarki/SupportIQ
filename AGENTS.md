@@ -1,0 +1,1 @@
+Use PROJECT_SPEC.md as the scope and PROGRESS.md as the handoff. Test changes in the isolated environment before each phase commit. Keep synthetic fixtures separate from measured outcomes; never publish, deploy, or enable billing without authorization.

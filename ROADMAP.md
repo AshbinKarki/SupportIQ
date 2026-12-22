@@ -1,0 +1,1 @@
+Build in dependency order: local data and ingestion → retrieval and providers → supervised classification → persistent workflow and tools → API and security → held-out evaluation → Streamlit → packaging and CI → clean-install verification → publication preparation. External publication is a separate user decision.
