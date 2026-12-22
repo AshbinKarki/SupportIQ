@@ -51,3 +51,38 @@ class EntryPoints(unittest.TestCase):
             cache_resource.clear()
             import gc
             gc.collect()
+
+    def test_durable_turns(self):
+        path = "/conversation/turns"
+        with TestClient(app) as client:
+            auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            other = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            data = {"question": "Is VPN down?", "request_id": "1"}
+            first = client.post(path, headers=auth, json=data)
+            self.assertEqual(first.json()["topic"], "vpn")
+            self.assertEqual(client.post(path, headers=auth, json=data).json(), first.json())
+            self.assertEqual(client.get(path, headers=other).json(), [])
+        with TestClient(app) as client:
+            data = {"question": "Status now?", "request_id": "2"}
+            self.assertIn("degraded", client.post(path, headers=auth, json=data).json()["answer"])
+            self.assertEqual(len(client.get(path, headers=auth).json()), 2)
+            data["question"] = "Different input"
+            self.assertEqual(client.post(path, headers=auth, json=data).status_code, 400)
+
+    def test_escalation_decision(self):
+        with TestClient(app) as client:
+            auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            other = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            ticket = client.post("/tickets", headers=auth,
+                                 json={"subject": "VPN disconnected", "request_id": "1"}).json()
+            path = "/tickets/" + ticket["id"] + "/escalation"
+            decision = {"decision": "approve"}
+            self.assertEqual(client.post(path + "/decision", headers=auth, json=decision).status_code, 400)
+            self.assertEqual(client.post(path, headers=auth).json()["state"], "pending")
+            self.assertEqual(client.get("/tickets", headers=auth).json()[0]["status"], "open")
+            self.assertEqual(client.post(path + "/decision", headers=other, json=decision).status_code, 404)
+            for _ in range(2):
+                self.assertEqual(client.post(path + "/decision", headers=auth, json=decision).json()["team"],
+                                 "Network support")
+            self.assertEqual(client.get("/tickets", headers=auth).json()[0]["status"], "escalated")
+            self.assertEqual(len(client.get("/tickets/" + ticket["id"] + "/history", headers=auth).json()), 3)

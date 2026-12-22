@@ -12,3 +12,9 @@ Phase 1 checkpoint: knowledge.py ingests synthetic Markdown with versioned conte
 ### Controlled workflow checkpoint
 - Chat now uses a LangGraph router with exactly one terminal action per request: search a current runbook or read a fictional service status. No model-generated action can modify infrastructure. Streamlit retains the topic for short status follow-ups within the current session; durable workflow checkpoints and approvals remain pending.
 - Seven unittest methods passed in the isolated environment after integrating the graph. Next: durable conversations and human approval for escalations; retrieval remains lexical, not semantic.
+
+### Durable conversations and requester approvals
+- Added owner-scoped chat turns and ticket escalation records alongside existing tables, preserving legacy tickets. Streamlit loads the transcript from the shared database. Authenticated API clients can restore topic/history after restarting the server by retaining their original bearer token.
+- Escalation requests persist a proposed team without routing the ticket. An explicit authenticated requester decision gates the transition; duplicate decisions do not duplicate events. Resolving a ticket cancels pending approval. This is requester consent, not supervisor RBAC.
+- Pre-change: 7/7 isolated unittest methods passed. Post-change: 9/9 passed, including restart/replay, separation of users, premature decisions and owner-approved routing. Modified tickets.py, support.py, api.py, Home.py and API integration tests.
+- Limitations: one conversation per principal; a new anonymous browser session does not recover the old identity. Next: versioned database migrations with legacy adoption, then retrieval and provider integration.

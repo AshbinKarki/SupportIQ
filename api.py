@@ -1,6 +1,6 @@
 ﻿"""SupportIQ local HTTP API. Use loopback for the offline portfolio demo."""
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -83,3 +83,31 @@ def resolve(ticket_id: str, principal: Principal):
 @app.post("/support/turn")
 def chat(data: Question):
     return app.state.support.workflow.invoke({"question": data.question})
+
+
+class ApprovalDecision(BaseModel):
+    decision: Literal["approve", "decline"]
+
+
+class ChatInput(Question):
+    request_id: str = Field(min_length=1, max_length=80)
+
+
+@app.post("/conversation/turns")
+def conversation_turn(data: ChatInput, principal: Principal):
+    return app.state.support.chat(principal, data.request_id, data.question)
+
+
+@app.get("/conversation/turns")
+def conversation_history(principal: Principal):
+    return app.state.support.tickets.transcript(principal)
+
+
+@app.post("/tickets/{ticket_id}/escalation")
+def request_escalation(ticket_id: str, principal: Principal):
+    return app.state.support.tickets.escalation(principal, ticket_id)
+
+
+@app.post("/tickets/{ticket_id}/escalation/decision")
+def decide_escalation(ticket_id: str, data: ApprovalDecision, principal: Principal):
+    return app.state.support.tickets.escalation(principal, ticket_id, data.decision)

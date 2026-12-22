@@ -31,3 +31,5 @@ Open http://127.0.0.1:8000/docs. POST /sessions returns a bearer token for ticke
 See [data provenance](data/SOURCES.md) and [measured baseline](artifacts/baseline.json). Training excludes examples similar to held-out tickets (character n-gram cosine ≥0.90); all 657 original test tickets remain. The first TF-IDF/logistic regression model scored 0.475 macro-F1 against the 0.85 target. It is not used to automate routing. No model weights, raw tickets, or API secrets are included.
 
 Chat also supports fictional service status checks (try “Is VPN down?” then “What is its status now?”). LangGraph routes a turn to a read-only diagnostic or knowledge lookup and terminates. POST /support/turn exposes single-turn routing through the API.
+
+Authenticated chat uses GET/POST /conversation/turns. Supply a unique request_id with each new question; replay the same payload to recover its original answer. My tickets also supports requesting escalation and explicitly approving or declining the proposed team. Requesting alone does not change ticket status.

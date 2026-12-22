@@ -22,3 +22,6 @@ class Support:
             raise ValueError("Enter a question between 1 and 2000 characters")
         with closing(sqlite3.connect(self.kb_path)) as db:
             return [{"citation": ref, "excerpt": body} for _, ref, body in search(db, question)]
+
+    def chat(self, token, request_id, question):
+        return self.tickets.chat(token, request_id, question, self.workflow.invoke)

@@ -1,11 +1,12 @@
 ﻿"""Transactional ticket service shared by API and interactive clients."""
 import hashlib
+import re
 import secrets
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy import create_engine, event, select
+from sqlalchemy import JSON, create_engine, event, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import DeclarativeBase, Session
@@ -39,6 +40,23 @@ class TicketEvent(Base):
     created = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
 
+class ChatTurn(Base):
+    """One durable conversation per anonymous principal in the local demo."""
+    __tablename__ = "chat_turns"
+    __table_args__ = (UniqueConstraint("owner", "request_id"),)
+    id = Column(Integer, primary_key=True)
+    owner = Column(ForeignKey("accounts.id"), nullable=False, index=True)
+    request_id = Column(String(80), nullable=False)
+    result = Column(JSON, nullable=False)
+
+
+class Escalation(Base):
+    __tablename__ = "escalations"
+    ticket_id = Column(ForeignKey("tickets.id"), primary_key=True)
+    team = Column(String(64), nullable=False)
+    state = Column(String(16), nullable=False, default="pending")
+
+
 class TicketStore:
     def __init__(self, url):
         connect_args = {"autocommit": False} if url.startswith("sqlite:") else {}
@@ -46,7 +64,12 @@ class TicketStore:
         if self.engine.dialect.name == "sqlite":
             @event.listens_for(self.engine, "connect")
             def enable_foreign_keys(connection, _):
-                connection.execute("PRAGMA foreign_keys=ON")
+                previous = connection.autocommit
+                connection.autocommit = True
+                try:
+                    connection.execute("PRAGMA foreign_keys=ON")
+                finally:
+                    connection.autocommit = previous
         Base.metadata.create_all(self.engine)
 
     def new_session(self):
@@ -110,12 +133,80 @@ class TicketStore:
                 TicketEvent.ticket_id == ticket_id).order_by(TicketEvent.id)))
 
     def resolve(self, token, ticket_id):
-        from sqlalchemy import update
-
         with Session(self.engine) as db, db.begin():
+            self._locked_owner(db, token)
             ticket = self._ticket(db, token, ticket_id)
             changed = db.execute(update(Ticket).where(Ticket.id == ticket.id,
-                                Ticket.status == "open").values(status="resolved"))
+                                Ticket.status.in_(("open", "escalated"))).values(status="resolved"))
             if changed.rowcount:
+                db.execute(update(Escalation).where(Escalation.ticket_id == ticket_id,
+                           Escalation.state == "pending").values(state="cancelled"))
                 db.add(TicketEvent(ticket_id=ticket.id, description="Resolved by requester"))
             return self.snapshot(ticket)
+
+    def _locked_owner(self, db, token):
+        # Acquire the write lock before reading state (SQLite and PostgreSQL).
+        owner = db.scalar(update(Account).where(Account.token_hash == self.digest(token))
+                          .values(token_hash=Account.token_hash).returning(Account.id))
+        if owner is None:
+            raise PermissionError("Unknown session")
+        return owner
+
+    def chat(self, token, request_id, question, run):
+        question = question.strip()
+        if not 1 <= len(question) <= 2000 or not 1 <= len(request_id.strip()) <= 80:
+            raise ValueError("Invalid question or request ID")
+        with Session(self.engine) as db, db.begin():
+            owner = self._locked_owner(db, token)
+            turns = select(ChatTurn.result).where(ChatTurn.owner == owner)
+            existing = db.scalar(turns.where(ChatTurn.request_id == request_id))
+            if existing is not None:
+                if existing["question"] != question:
+                    raise ValueError("Request ID was used for another message")
+                return existing
+            previous = db.scalar(turns.order_by(ChatTurn.id.desc()).limit(1))
+            result = run({"question": question, "previous_topic": previous["topic"] if previous else ""})
+            db.add(ChatTurn(owner=owner, request_id=request_id, result=result))
+            return result
+
+    def transcript(self, token):
+        with Session(self.engine) as db:
+            owner = self._owner(db, token)
+            return list(db.scalars(select(ChatTurn.result).where(ChatTurn.owner == owner)
+                                   .order_by(ChatTurn.id)))
+
+    def escalation(self, token, ticket_id, decision=None):
+        # Only the authenticated requester can confirm routing of their own ticket.
+        # No workflow/model tool calls this decision path.
+        if decision not in {None, "approve", "decline"}:
+            raise ValueError("Unknown approval decision")
+        with Session(self.engine) as db, db.begin():
+            self._locked_owner(db, token)
+            ticket = self._ticket(db, token, ticket_id)
+            entry = db.get(Escalation, ticket_id)
+            if entry is None:
+                if decision or ticket.status != "open":
+                    raise ValueError("An open ticket with a pending request is required")
+                network_terms = {"vpn", "network", "wireless", "wifi"}
+                team = "Network support" if network_terms.intersection(
+                    re.findall(r"[a-z]+", ticket.subject.casefold())) else "Service desk"
+                entry = Escalation(ticket_id=ticket_id, team=team, state="pending")
+                db.add(entry)
+                db.add(TicketEvent(ticket_id=ticket_id, description=f"Approval requested: {team}"))
+            elif decision:
+                desired = "approved" if decision == "approve" else "declined"
+                if entry.state != desired:
+                    if entry.state != "pending" or ticket.status != "open":
+                        raise ValueError("Approval is no longer pending on an open ticket")
+                    entry.state = desired
+                    if desired == "approved":
+                        ticket.status = "escalated"
+                    db.add(TicketEvent(ticket_id=ticket_id,
+                                       description=f"Escalation {desired}: {entry.team}"))
+            return {"ticket_id": ticket_id, "state": entry.state, "team": entry.team}
+
+    def approval_status(self, token, ticket_id):
+        with Session(self.engine) as db:
+            self._ticket(db, token, ticket_id)
+            entry = db.get(Escalation, ticket_id)
+            return {"state": entry.state, "team": entry.team} if entry else None
