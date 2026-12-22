@@ -137,3 +137,21 @@ class EntryPoints(unittest.TestCase):
                 result = client.post("/conversation/turns", headers=auth, json=payload).json()
                 self.assertEqual(result["tool"], "create_ticket")
             self.assertEqual(len(client.get("/tickets", headers=auth).json()), 2)
+
+    def test_analyst_role_and_redaction(self):
+        from sqlalchemy.orm import Session
+        from tickets import AccountRole
+
+        with TestClient(app) as client:
+            token = client.post("/sessions").json()["token"]
+            auth = {"Authorization": "Bearer " + token}
+            summary = "/operations/summary"
+            self.assertEqual(client.get(summary, headers=auth).status_code, 403)
+            store = app.state.support.tickets
+            owner = store.principal(token)
+            with Session(store.engine) as db, db.begin():
+                db.add(AccountRole(owner=owner, role="operations_analyst"))
+            client.post("/tickets", headers=auth, json={"subject": "Email: fictional@example.invalid",
+                                                        "request_id": "scrub"}).raise_for_status()
+            self.assertEqual(client.get(summary, headers=auth).json(), {"tickets_by_status": {"open": 1}})
+            self.assertNotIn("example.invalid", client.get("/tickets", headers=auth).text)

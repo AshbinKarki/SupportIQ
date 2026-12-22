@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from api import app
+from security import RateWindow
 
 STATES = ("open", "pending", "declined", "escalated", "resolved", "cancelled")
 ACTORS = ("owner", "other", "unknown", "anonymous")
@@ -60,7 +61,7 @@ def main():
         env = {"DATABASE_URL": "sqlite:///" + (Path(folder) / "tickets").as_posix(),
                "SUPPORTIQ_KB_PATH": str(Path(folder) / "kb"), "SUPPORTIQ_PROVIDER": "offline",
                "SUPPORTIQ_RETRIEVAL": "lexical"}
-        with patch.dict(os.environ, env), TestClient(app) as client:
+        with patch.dict(os.environ, env), patch.object(RateWindow, "allow", return_value=True), TestClient(app) as client:
             for state, actor, action in product(STATES, ACTORS, ACTIONS):
                 case_id = f"{state}/{actor}/{action}"
                 def login():
@@ -88,7 +89,7 @@ def main():
                 cases.append({"id": case_id, "split": "development" if state == "open" else "evaluation",
                               "expected": expected, "actual": response.status_code, "passed": passed,
                               "latency_ms": round(elapsed_ms, 2)})
-    report = {"description": "Generated state/actor/action contracts, not independent user incidents.",
+    report = {"description": "State/actor/action contracts. Transport rate limit tested separately; bypassed for fixture setup.",
               "passed": sum(c["passed"] for c in cases), "total": len(cases), "cases": cases}
     (ROOT / "artifacts/contracts.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"{report['passed']}/{report['total']} passed")

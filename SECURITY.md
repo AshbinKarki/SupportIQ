@@ -1,1 +1,6 @@
 Only fictional accounts and services belong in the public demo. Bind principals on the server, never trust identity in model arguments, and scope queries to the principal. Do not send raw credentials or unrestricted shell commands to tools. No public deployment has been authorized.
+
+## Local security boundaries
+The API issues anonymous bearer sessions. Keep the token private. The authenticated requester can access only their own tickets and must explicitly confirm escalation. The local operator can grant/revoke aggregate-only analyst access with `python -m scripts.manage_analyst grant` or `revoke`; the token prompt is hidden. No HTTP endpoint grants this role. No tool accepts an arbitrary shell command or SQL statement.
+
+The API limits request bodies to 16 KiB and enforces a 120-request/minute per-client window per worker. This is not a shared multi-instance quota. Email addresses and labeled password/token/secret values are masked in stored questions and ticket subjects; this is not comprehensive DLP. Use fictional inputs. Logs contain route templates, status and duration rather than request content. Streamlit uses the service layer directly; HTTP middleware is not a Streamlit perimeter.

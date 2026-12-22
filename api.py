@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from starlette.responses import JSONResponse
 
 from support import Support
+from security import Forbidden, RequestBoundary
 
 
 @asynccontextmanager
@@ -18,6 +19,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="SupportIQ", lifespan=lifespan)
+app.add_middleware(RequestBoundary)
 
 
 @app.exception_handler(PermissionError)
@@ -121,3 +123,13 @@ def execute_tool(name: str, arguments: dict, principal: Principal):
 @app.get("/tool-runs")
 def tool_runs(principal: Principal):
     return app.state.support.tickets.tool_runs(principal)
+
+
+@app.exception_handler(Forbidden)
+async def forbidden(request, exc):
+    return JSONResponse({"detail": "Insufficient permission"}, status_code=403)
+
+
+@app.get("/operations/summary")
+def operations_summary(principal: Principal):
+    return app.state.support.tickets.operations_summary(principal)

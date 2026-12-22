@@ -6,10 +6,11 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from database import upgrade
+from providers import redact
 from triage import IMPACT_PRIORITY, category
 
 from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy import JSON, create_engine, event, select, update
+from sqlalchemy import func, JSON, create_engine, event, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import DeclarativeBase, Session
@@ -68,6 +69,12 @@ class Escalation(Base):
     state = Column(String(16), nullable=False, default="pending")
 
 
+class AccountRole(Base):
+    __tablename__ = "account_roles"
+    owner = Column(ForeignKey("accounts.id"), primary_key=True)
+    role = Column(String(32), primary_key=True)
+
+
 class ToolRun(Base):
     __tablename__ = "tool_runs"
     id = Column(Integer, primary_key=True)
@@ -116,7 +123,7 @@ class TicketStore:
     def create(self, token, request_id, subject, impact="single user"):
         if impact not in IMPACT_PRIORITY:
             raise ValueError("Invalid reported impact")
-        subject = subject.strip()
+        subject = redact(subject.strip())
         if not 1 <= len(subject) <= 240 or not 1 <= len(request_id) <= 80:
             raise ValueError("Invalid subject or request ID")
         with Session(self.engine) as db, db.begin():
@@ -184,7 +191,7 @@ class TicketStore:
         return owner
 
     def chat(self, token, request_id, question, run):
-        question = question.strip()
+        question = redact(question.strip())
         if not 1 <= len(question) <= 2000 or not 1 <= len(request_id.strip()) <= 80:
             raise ValueError("Invalid question or request ID")
         def read_state(db, owner):
@@ -281,3 +288,12 @@ class TicketStore:
             rows = db.execute(select(ToolRun.tool, ToolRun.outcome, ToolRun.elapsed_ms, ToolRun.created)
                               .where(ToolRun.owner == owner).order_by(ToolRun.id.desc()).limit(100))
             return [dict(r._mapping) for r in rows]
+
+    def operations_summary(self, token):
+        with Session(self.engine) as db:
+            owner = self._owner(db, token)
+            if db.get(AccountRole, (owner, "operations_analyst")) is None:
+                from security import Forbidden
+                raise Forbidden("Operations analyst role required")
+            rows = db.execute(select(Ticket.status, func.count(Ticket.id)).group_by(Ticket.status))
+            return {"tickets_by_status": dict(rows.all())}
