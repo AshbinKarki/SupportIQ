@@ -25,5 +25,5 @@ class Migrations(unittest.TestCase):
                 with store.engine.connect() as conn:
                     self.assertEqual(conn.exec_driver_sql("PRAGMA foreign_keys").scalar_one(), 1)
                     self.assertEqual(conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one(),
-                                     "0001_support")
+                                     "0002_triage")
                 store.engine.dispose()

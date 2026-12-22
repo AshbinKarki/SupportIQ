@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from uuid import uuid4
 
 from database import upgrade
+from triage import IMPACT_PRIORITY, category
 
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy import JSON, create_engine, event, select, update
@@ -32,6 +33,14 @@ class Ticket(Base):
     request_id = Column(String(80), nullable=False)
     subject = Column(String(240), nullable=False)
     status = Column(String(20), nullable=False, default="open")
+
+
+class TicketTriage(Base):
+    __tablename__ = "ticket_triage"
+    ticket_id = Column(ForeignKey("tickets.id"), primary_key=True)
+    impact = Column(String(32), nullable=False)
+    priority = Column(String(16), nullable=False)
+    category = Column(String(64), nullable=False)
 
 
 class TicketEvent(Base):
@@ -94,7 +103,9 @@ class TicketStore:
     def snapshot(ticket):
         return {"id": ticket.id, "subject": ticket.subject, "status": ticket.status}
 
-    def create(self, token, request_id, subject):
+    def create(self, token, request_id, subject, impact="single user"):
+        if impact not in IMPACT_PRIORITY:
+            raise ValueError("Invalid reported impact")
         subject = subject.strip()
         if not 1 <= len(subject) <= 240 or not 1 <= len(request_id) <= 80:
             raise ValueError("Invalid subject or request ID")
@@ -110,16 +121,24 @@ class TicketStore:
                                                           Ticket.request_id == request_id))
                 if existing is None:
                     raise
-                if existing.subject != subject:
+                details = db.get(TicketTriage, existing.id)
+                if existing.subject != subject or (details and details.impact != impact):
                     raise ValueError("Request ID was used for another ticket")
                 return self.snapshot(existing)
+            db.add(TicketTriage(ticket_id=ticket.id, impact=impact, priority=IMPACT_PRIORITY[impact],
+                               category=category(subject)))
             db.add(TicketEvent(ticket_id=ticket.id, description="Created"))
             return self.snapshot(ticket)
 
     def list(self, token):
         with Session(self.engine) as db:
             owner = self._owner(db, token)
-            return [self.snapshot(t) for t in db.scalars(select(Ticket).where(Ticket.owner == owner))]
+            rows = db.execute(select(Ticket, TicketTriage, Escalation).outerjoin(TicketTriage)
+                              .outerjoin(Escalation, Escalation.ticket_id == Ticket.id).where(Ticket.owner == owner))
+            return [{**self.snapshot(t), "priority": detail.priority if detail else "Not recorded",
+                     "category": detail.category if detail else "Unclassified",
+                     "team": esc.team if esc and esc.state == "approved" else "Unassigned"}
+                    for t, detail, esc in rows]
 
     def _ticket(self, db, token, ticket_id):
         owner = self._owner(db, token)
@@ -226,3 +245,10 @@ class TicketStore:
             self._ticket(db, token, ticket_id)
             entry = db.get(Escalation, ticket_id)
             return {"state": entry.state, "team": entry.team} if entry else None
+
+    def timeline(self, token):
+        with Session(self.engine) as db:
+            owner = self._owner(db, token)
+            events = db.execute(select(TicketEvent.ticket_id, TicketEvent.description, TicketEvent.created)
+                                .join(Ticket).where(Ticket.owner == owner).order_by(TicketEvent.id))
+            return [dict(event._mapping) for event in events]

@@ -36,3 +36,10 @@ class Support:
 
     def chat(self, token, request_id, question):
         return self.tickets.chat(token, request_id, question, self.workflow.invoke)
+
+    def catalog(self):
+        with closing(sqlite3.connect(self.kb_path)) as db:
+            rows = db.execute("""SELECT c.path, c.version, c.title, c.body, d.digest
+                FROM current_index c JOIN documents d USING(path, version) ORDER BY c.path""")
+            return [{"document": name, "version": version, "title": title, "body": body,
+                     "digest": digest} for name, version, title, body, digest in rows]

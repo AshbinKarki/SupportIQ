@@ -36,6 +36,7 @@ async def invalid(request, exc):
 
 
 class TicketInput(BaseModel):
+    impact: Literal["single user", "team blocked", "company blocked"] = "single user"
     subject: str = Field(min_length=1, max_length=240)
     request_id: str = Field(min_length=1, max_length=80)
 
@@ -63,7 +64,7 @@ def lookup(data: Question):
 
 @app.post("/tickets")
 def create(data: TicketInput, principal: Principal):
-    return app.state.support.tickets.create(principal, data.request_id, data.subject)
+    return app.state.support.tickets.create(principal, data.request_id, data.subject, data.impact)
 
 
 @app.get("/tickets")

@@ -47,6 +47,13 @@ class EntryPoints(unittest.TestCase):
             ui.button[1].click().run()
             self.assertIn("resolved", ui.expander[0].label)
             self.assertFalse(ui.exception)
+            for page in ("Overview", "Knowledge base", "Support analytics", "Model performance", "Evaluation", "Architecture"):
+                with self.subTest(page=page):
+                    ui.radio[0].set_value(page).run()
+                    self.assertFalse(ui.exception)
+            ui.radio[0].set_value("Knowledge base").run()
+            ui.text_input[0].set_value("MFA prompts").run()
+            self.assertIn("mfa.md@v1", ui.expander[0].label)
         finally:
             cache_resource.clear()
             import gc
@@ -86,3 +93,12 @@ class EntryPoints(unittest.TestCase):
                                  "Network support")
             self.assertEqual(client.get("/tickets", headers=auth).json()[0]["status"], "escalated")
             self.assertEqual(len(client.get("/tickets/" + ticket["id"] + "/history", headers=auth).json()), 3)
+
+    def test_triage_uses_reported_impact_not_model_confidence(self):
+        with TestClient(app) as client:
+            auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            data = {"subject": "Printer stopped", "request_id": "1", "impact": "team blocked"}
+            self.assertEqual(client.post("/tickets", headers=auth, json=data).status_code, 200)
+            self.assertEqual(client.get("/tickets", headers=auth).json()[0]["priority"], "High")
+            data["impact"] = "company blocked"
+            self.assertEqual(client.post("/tickets", headers=auth, json=data).status_code, 400)

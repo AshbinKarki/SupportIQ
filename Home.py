@@ -3,7 +3,9 @@ from uuid import uuid4
 
 import streamlit as st
 
+import dashboards
 from support import Support
+from triage import IMPACT_PRIORITY
 
 st.set_page_config(page_title="SupportIQ · Support desk", layout="wide")
 
@@ -21,7 +23,8 @@ if "principal" not in state:
     state.request_id = str(uuid4())
 
 st.sidebar.title("SupportIQ")
-view = st.sidebar.radio("Workspace", ["Support chat", "My tickets"])
+view = st.sidebar.radio("Workspace", ["Support chat", "My tickets", "Overview", "Knowledge base",
+                                      "Support analytics", "Model performance", "Evaluation", "Architecture"])
 st.sidebar.caption(f"Fictional company runbooks · {desk.mode} retrieval · local demo")
 if view == "Support chat":
     st.title("Support chat")
@@ -37,20 +40,25 @@ if view == "Support chat":
         if turn.get("provider_status"):
             reply += "\nInference: " + turn["provider"] + " · " + turn["provider_status"]
         st.chat_message("assistant").text(reply + "\nTool: " + turn["tool"])
-else:
+elif view == "My tickets":
     st.title("My tickets")
     with st.form("new", clear_on_submit=True):
         subject = st.text_input("Issue summary", max_chars=240)
+        impact = st.selectbox("Reported impact", list(IMPACT_PRIORITY))
         if st.form_submit_button("Create ticket") and subject.strip():
-            desk.tickets.create(state.principal, state.request_id, subject)
+            desk.tickets.create(state.principal, state.request_id, subject, impact)
             state.request_id = str(uuid4())
             st.success("Ticket created")
     records = desk.tickets.list(state.principal)
     if not records:
         st.info("No tickets in this session.")
+    search = st.text_input("Find a ticket by summary or ID", max_chars=240).strip().casefold()
     for ticket in records:
+        if search not in ticket["subject"].casefold() and search not in ticket["id"]:
+            continue
         with st.expander(f"{ticket['subject']} · {ticket['status']}"):
             st.code(ticket["id"])
+            st.caption(f"Suggested category: {ticket['category']} · Priority: {ticket['priority']} · Team: {ticket['team']}")
             st.write(" → ".join(desk.tickets.history(state.principal, ticket["id"])))
             if ticket["status"] != "resolved" and st.button("Mark resolved", key=ticket["id"]):
                 desk.tickets.resolve(state.principal, ticket["id"])
@@ -66,3 +74,15 @@ else:
             elif ticket["status"] == "open" and st.button("Request escalation", key="ask" + ticket["id"]):
                 desk.tickets.escalation(state.principal, ticket["id"])
                 st.rerun()
+elif view == "Overview":
+    dashboards.overview()
+elif view == "Knowledge base":
+    dashboards.knowledge_base(desk)
+elif view == "Support analytics":
+    dashboards.analytics(desk, state.principal)
+elif view == "Model performance":
+    dashboards.model_performance()
+elif view == "Evaluation":
+    dashboards.evaluation(desk, state.principal)
+else:
+    dashboards.architecture(desk)
