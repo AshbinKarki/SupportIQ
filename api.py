@@ -2,7 +2,7 @@
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 from starlette.responses import JSONResponse
@@ -79,3 +79,7 @@ def history(ticket_id: str, principal: Principal):
 @app.post("/tickets/{ticket_id}/resolve")
 def resolve(ticket_id: str, principal: Principal):
     return app.state.support.tickets.resolve(principal, ticket_id)
+
+@app.post("/support/turn")
+def chat(data: Question):
+    return app.state.support.workflow.invoke({"question": data.question})

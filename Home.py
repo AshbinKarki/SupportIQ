@@ -27,12 +27,13 @@ if view == "Support chat":
     st.title("Support chat")
     st.caption("Describe your IT issue to find matching runbook excerpts.")
     if question := st.chat_input("Ask about your IT issue", max_chars=2000):
-        evidence = desk.lookup(question)
+        turn = desk.workflow.invoke({"question": question, "previous_topic": state.get("topic", "")})
+        state.topic = turn["topic"]
         state.messages.append(("user", question))
-        reply = "No matching evidence. Add a symptom or open a ticket."
-        if evidence:
-            best = evidence[0]
-            reply = best["excerpt"] + "\n\nSource: " + best["citation"]
+        reply = turn["answer"]
+        if turn["citations"]:
+            reply += "\n\nSource: " + ", ".join(turn["citations"])
+        reply += "\nTool: " + turn["tool"]
         state.messages.append(("assistant", reply))
     for role, message in state.messages:
         st.chat_message(role).text(message)
