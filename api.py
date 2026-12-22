@@ -58,7 +58,7 @@ def session():
 
 @app.post("/knowledge/search")
 def lookup(data: Question):
-    return {"mode": "offline-keyword", "evidence": app.state.support.lookup(data.question)}
+    return {"mode": "offline-keyword" if app.state.support.mode == "lexical" else app.state.support.mode, "evidence": app.state.support.lookup(data.question)}
 
 
 @app.post("/tickets")

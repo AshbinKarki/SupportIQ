@@ -1,0 +1,15 @@
+﻿{
+  "account": ["I am locked out after too many login attempts", "Where do I verify whether my identity has been disabled?"],
+  "email": ["Messages arrive in my browser but not on my desktop", "Outlook stopped synchronizing this morning"],
+  "escalation": ["What details should I record before handing an incident to another team?", "Who must confirm escalating a network ticket?"],
+  "hardware": ["Second screen stays black while laptop works", "Which cable should I check for a blank external display?"],
+  "linux": ["Ubuntu says my home drive has no space", "Can I delete system directories to reclaim storage on Linux?"],
+  "mfa": ["I did not initiate the authenticator notification", "I replaced the phone used for my second factor"],
+  "network": ["Wi-Fi keeps dropping but the ethernet connection works", "Should I compare connectivity on another wireless device?"],
+  "password": ["Forgot my corporate login secret and need a reset", "Where should I complete verification when resetting a password?"],
+  "policy": ["Is it okay to attach a screenshot containing customer identifiers?", "May I include credentials in a support request?"],
+  "software": ["I need an application not listed in the company catalog", "Who approves a new software installation?"],
+  "vpn": ["Remote access tunnel fails but websites load", "Should I reinstall my VPN client during a service outage?"],
+  "windows": ["My Windows patch keeps failing after reboot", "What number identifies a failed Windows update?"],
+  "": ["What is the cafeteria menu?", "When is the next lunar eclipse?", "How do I submit mileage expenses?", "Who won the basketball game?"]
+}

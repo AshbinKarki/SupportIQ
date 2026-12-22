@@ -2,6 +2,7 @@
 import re
 from typing import TypedDict
 
+from providers import EvidenceProvider
 from langgraph.graph import END, START, StateGraph
 
 SERVICES = {"vpn": "degraded", "email": "operational", "wireless": "operational"}
@@ -15,9 +16,14 @@ class Turn(TypedDict, total=False):
     answer: str
     citations: list[str]
     tool: str
+    provider: str
+    provider_status: str
+    usage: dict
 
 
 def build_workflow(lookup):
+    provider = EvidenceProvider()
+
     def route(state):
         words = set(re.findall(r"[a-z]+", state["question"].casefold()))
         named = [name for name in SERVICES if name in words]
@@ -43,8 +49,7 @@ def build_workflow(lookup):
             return {"answer": "No matching evidence. Add a symptom or open a ticket.",
                     "citations": [], "tool": "search_knowledge_base"}
         first = results[0]
-        return {"answer": first["excerpt"], "citations": [first["citation"]],
-                "tool": "search_knowledge_base"}
+        return {**provider.answer(state["question"], first), "tool": "search_knowledge_base"}
 
     graph = StateGraph(Turn)
     graph.add_node("route", route)

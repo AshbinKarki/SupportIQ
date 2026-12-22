@@ -1,0 +1,1189 @@
+{
+  "fixture": "synthetic retrieval probe, single relevant document; not production traffic",
+  "model": "nomic-embed-text:latest",
+  "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "modes": {
+    "lexical": {
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "mrr": 0.9666666666666667,
+      "ndcg_at_5": 0.9744522003014392,
+      "irrelevant_query_abstention": 0.75,
+      "mean_query_ms": 0.22825,
+      "cases": [
+        {
+          "query": "I am locked out after too many login attempts",
+          "target": "account",
+          "documents": [
+            "account.md",
+            "escalation.md"
+          ],
+          "rank": 1,
+          "ms": 0.855
+        },
+        {
+          "query": "Where do I verify whether my identity has been disabled?",
+          "target": "account",
+          "documents": [
+            "mfa.md",
+            "network.md",
+            "email.md",
+            "vpn.md",
+            "account.md"
+          ],
+          "rank": 5,
+          "ms": 0.271
+        },
+        {
+          "query": "Messages arrive in my browser but not on my desktop",
+          "target": "email",
+          "documents": [
+            "email.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 0.201
+        },
+        {
+          "query": "Outlook stopped synchronizing this morning",
+          "target": "email",
+          "documents": [
+            "email.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 0.163
+        },
+        {
+          "query": "What details should I record before handing an incident to another team?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md",
+            "network.md",
+            "windows.md",
+            "vpn.md",
+            "software.md"
+          ],
+          "rank": 1,
+          "ms": 0.301
+        },
+        {
+          "query": "Who must confirm escalating a network ticket?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md",
+            "network.md",
+            "vpn.md",
+            "password.md",
+            "policy.md"
+          ],
+          "rank": 1,
+          "ms": 0.214
+        },
+        {
+          "query": "Second screen stays black while laptop works",
+          "target": "hardware",
+          "documents": [
+            "hardware.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 0.304
+        },
+        {
+          "query": "Which cable should I check for a blank external display?",
+          "target": "hardware",
+          "documents": [
+            "hardware.md",
+            "account.md",
+            "windows.md",
+            "email.md",
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 0.222
+        },
+        {
+          "query": "Ubuntu says my home drive has no space",
+          "target": "linux",
+          "documents": [
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 0.233
+        },
+        {
+          "query": "Can I delete system directories to reclaim storage on Linux?",
+          "target": "linux",
+          "documents": [
+            "linux.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 0.243
+        },
+        {
+          "query": "I did not initiate the authenticator notification",
+          "target": "mfa",
+          "documents": [
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 0.127
+        },
+        {
+          "query": "I replaced the phone used for my second factor",
+          "target": "mfa",
+          "documents": [
+            "mfa.md",
+            "account.md",
+            "policy.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 0.207
+        },
+        {
+          "query": "Wi-Fi keeps dropping but the ethernet connection works",
+          "target": "network",
+          "documents": [
+            "network.md",
+            "vpn.md",
+            "hardware.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 0.31
+        },
+        {
+          "query": "Should I compare connectivity on another wireless device?",
+          "target": "network",
+          "documents": [
+            "network.md",
+            "vpn.md",
+            "hardware.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 0.203
+        },
+        {
+          "query": "Forgot my corporate login secret and need a reset",
+          "target": "password",
+          "documents": [
+            "password.md",
+            "software.md"
+          ],
+          "rank": 1,
+          "ms": 0.229
+        },
+        {
+          "query": "Where should I complete verification when resetting a password?",
+          "target": "password",
+          "documents": [
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 0.157
+        },
+        {
+          "query": "Is it okay to attach a screenshot containing customer identifiers?",
+          "target": "policy",
+          "documents": [
+            "policy.md"
+          ],
+          "rank": 1,
+          "ms": 0.229
+        },
+        {
+          "query": "May I include credentials in a support request?",
+          "target": "policy",
+          "documents": [
+            "policy.md",
+            "software.md",
+            "network.md",
+            "account.md",
+            "escalation.md"
+          ],
+          "rank": 1,
+          "ms": 0.223
+        },
+        {
+          "query": "I need an application not listed in the company catalog",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "policy.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 0.197
+        },
+        {
+          "query": "Who approves a new software installation?",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "escalation.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 0.163
+        },
+        {
+          "query": "Remote access tunnel fails but websites load",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "account.md",
+            "network.md",
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 0.269
+        },
+        {
+          "query": "Should I reinstall my VPN client during a service outage?",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "escalation.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 0.234
+        },
+        {
+          "query": "My Windows patch keeps failing after reboot",
+          "target": "windows",
+          "documents": [
+            "windows.md",
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 0.223
+        },
+        {
+          "query": "What number identifies a failed Windows update?",
+          "target": "windows",
+          "documents": [
+            "windows.md",
+            "policy.md",
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 0.199
+        },
+        {
+          "query": "What is the cafeteria menu?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 0.054
+        },
+        {
+          "query": "When is the next lunar eclipse?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 0.087
+        },
+        {
+          "query": "How do I submit mileage expenses?",
+          "target": "",
+          "documents": [
+            "software.md"
+          ],
+          "rank": 0,
+          "ms": 0.184
+        },
+        {
+          "query": "Who won the basketball game?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 0.089
+        }
+      ]
+    },
+    "dense": {
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "mrr": 0.9583333333333334,
+      "ndcg_at_5": 0.9692441461309548,
+      "irrelevant_query_abstention": 0.75,
+      "mean_query_ms": 1718.3284642857143,
+      "cases": [
+        {
+          "query": "I am locked out after too many login attempts",
+          "target": "account",
+          "documents": [
+            "account.md",
+            "password.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1729.874
+        },
+        {
+          "query": "Where do I verify whether my identity has been disabled?",
+          "target": "account",
+          "documents": [
+            "account.md",
+            "password.md",
+            "mfa.md",
+            "policy.md",
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 1688.145
+        },
+        {
+          "query": "Messages arrive in my browser but not on my desktop",
+          "target": "email",
+          "documents": [
+            "email.md",
+            "vpn.md",
+            "software.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1587.776
+        },
+        {
+          "query": "Outlook stopped synchronizing this morning",
+          "target": "email",
+          "documents": [
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1752.307
+        },
+        {
+          "query": "What details should I record before handing an incident to another team?",
+          "target": "escalation",
+          "documents": [
+            "policy.md",
+            "escalation.md",
+            "mfa.md",
+            "account.md",
+            "windows.md"
+          ],
+          "rank": 2,
+          "ms": 1695.834
+        },
+        {
+          "query": "Who must confirm escalating a network ticket?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md",
+            "policy.md",
+            "network.md",
+            "vpn.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1700.62
+        },
+        {
+          "query": "Second screen stays black while laptop works",
+          "target": "hardware",
+          "documents": [
+            "hardware.md"
+          ],
+          "rank": 1,
+          "ms": 1650.676
+        },
+        {
+          "query": "Which cable should I check for a blank external display?",
+          "target": "hardware",
+          "documents": [
+            "hardware.md",
+            "network.md",
+            "email.md",
+            "vpn.md",
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 1727.063
+        },
+        {
+          "query": "Ubuntu says my home drive has no space",
+          "target": "linux",
+          "documents": [
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1952.823
+        },
+        {
+          "query": "Can I delete system directories to reclaim storage on Linux?",
+          "target": "linux",
+          "documents": [
+            "linux.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1909.705
+        },
+        {
+          "query": "I did not initiate the authenticator notification",
+          "target": "mfa",
+          "documents": [
+            "mfa.md",
+            "windows.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1907.898
+        },
+        {
+          "query": "I replaced the phone used for my second factor",
+          "target": "mfa",
+          "documents": [
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1862.864
+        },
+        {
+          "query": "Wi-Fi keeps dropping but the ethernet connection works",
+          "target": "network",
+          "documents": [
+            "vpn.md",
+            "network.md",
+            "email.md",
+            "windows.md"
+          ],
+          "rank": 2,
+          "ms": 1763.663
+        },
+        {
+          "query": "Should I compare connectivity on another wireless device?",
+          "target": "network",
+          "documents": [
+            "network.md",
+            "vpn.md",
+            "email.md",
+            "hardware.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1749.335
+        },
+        {
+          "query": "Forgot my corporate login secret and need a reset",
+          "target": "password",
+          "documents": [
+            "password.md",
+            "account.md",
+            "mfa.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1736.206
+        },
+        {
+          "query": "Where should I complete verification when resetting a password?",
+          "target": "password",
+          "documents": [
+            "password.md",
+            "mfa.md",
+            "account.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1632.833
+        },
+        {
+          "query": "Is it okay to attach a screenshot containing customer identifiers?",
+          "target": "policy",
+          "documents": [
+            "policy.md",
+            "mfa.md",
+            "password.md",
+            "software.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1639.041
+        },
+        {
+          "query": "May I include credentials in a support request?",
+          "target": "policy",
+          "documents": [
+            "policy.md",
+            "mfa.md",
+            "password.md",
+            "account.md",
+            "software.md"
+          ],
+          "rank": 1,
+          "ms": 1764.173
+        },
+        {
+          "query": "I need an application not listed in the company catalog",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1769.246
+        },
+        {
+          "query": "Who approves a new software installation?",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "mfa.md",
+            "windows.md",
+            "escalation.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1630.613
+        },
+        {
+          "query": "Remote access tunnel fails but websites load",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "account.md",
+            "password.md",
+            "windows.md",
+            "policy.md"
+          ],
+          "rank": 1,
+          "ms": 1650.734
+        },
+        {
+          "query": "Should I reinstall my VPN client during a service outage?",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "password.md",
+            "windows.md",
+            "account.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1641.356
+        },
+        {
+          "query": "My Windows patch keeps failing after reboot",
+          "target": "windows",
+          "documents": [
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 1699.854
+        },
+        {
+          "query": "What number identifies a failed Windows update?",
+          "target": "windows",
+          "documents": [
+            "windows.md",
+            "mfa.md",
+            "vpn.md",
+            "password.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1595.785
+        },
+        {
+          "query": "What is the cafeteria menu?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1657.443
+        },
+        {
+          "query": "When is the next lunar eclipse?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1685.809
+        },
+        {
+          "query": "How do I submit mileage expenses?",
+          "target": "",
+          "documents": [
+            "software.md"
+          ],
+          "rank": 0,
+          "ms": 1660.007
+        },
+        {
+          "query": "Who won the basketball game?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1671.514
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 1,
+      "precision_at_5": 0.2,
+      "mrr": 0.9791666666666666,
+      "ndcg_at_5": 0.9846220730654774,
+      "irrelevant_query_abstention": 0.75,
+      "mean_query_ms": 1764.9699285714287,
+      "cases": [
+        {
+          "query": "I am locked out after too many login attempts",
+          "target": "account",
+          "documents": [
+            "account.md",
+            "escalation.md",
+            "password.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1735.118
+        },
+        {
+          "query": "Where do I verify whether my identity has been disabled?",
+          "target": "account",
+          "documents": [
+            "mfa.md",
+            "account.md",
+            "network.md",
+            "vpn.md",
+            "email.md"
+          ],
+          "rank": 2,
+          "ms": 1785.507
+        },
+        {
+          "query": "Messages arrive in my browser but not on my desktop",
+          "target": "email",
+          "documents": [
+            "email.md",
+            "linux.md",
+            "vpn.md",
+            "software.md"
+          ],
+          "rank": 1,
+          "ms": 1932.643
+        },
+        {
+          "query": "Outlook stopped synchronizing this morning",
+          "target": "email",
+          "documents": [
+            "email.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1894.18
+        },
+        {
+          "query": "What details should I record before handing an incident to another team?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md",
+            "windows.md",
+            "policy.md",
+            "network.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 2044.944
+        },
+        {
+          "query": "Who must confirm escalating a network ticket?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md",
+            "network.md",
+            "policy.md",
+            "vpn.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1991.814
+        },
+        {
+          "query": "Second screen stays black while laptop works",
+          "target": "hardware",
+          "documents": [
+            "hardware.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1952.962
+        },
+        {
+          "query": "Which cable should I check for a blank external display?",
+          "target": "hardware",
+          "documents": [
+            "hardware.md",
+            "email.md",
+            "windows.md",
+            "vpn.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1838.103
+        },
+        {
+          "query": "Ubuntu says my home drive has no space",
+          "target": "linux",
+          "documents": [
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1808.435
+        },
+        {
+          "query": "Can I delete system directories to reclaim storage on Linux?",
+          "target": "linux",
+          "documents": [
+            "linux.md",
+            "email.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1762.029
+        },
+        {
+          "query": "I did not initiate the authenticator notification",
+          "target": "mfa",
+          "documents": [
+            "mfa.md",
+            "windows.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1747.211
+        },
+        {
+          "query": "I replaced the phone used for my second factor",
+          "target": "mfa",
+          "documents": [
+            "mfa.md",
+            "account.md",
+            "policy.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1682.405
+        },
+        {
+          "query": "Wi-Fi keeps dropping but the ethernet connection works",
+          "target": "network",
+          "documents": [
+            "network.md",
+            "vpn.md",
+            "email.md",
+            "windows.md",
+            "hardware.md"
+          ],
+          "rank": 1,
+          "ms": 1643.161
+        },
+        {
+          "query": "Should I compare connectivity on another wireless device?",
+          "target": "network",
+          "documents": [
+            "network.md",
+            "vpn.md",
+            "hardware.md",
+            "email.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1667.226
+        },
+        {
+          "query": "Forgot my corporate login secret and need a reset",
+          "target": "password",
+          "documents": [
+            "password.md",
+            "software.md",
+            "account.md",
+            "mfa.md",
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 1727.356
+        },
+        {
+          "query": "Where should I complete verification when resetting a password?",
+          "target": "password",
+          "documents": [
+            "password.md",
+            "mfa.md",
+            "account.md",
+            "windows.md",
+            "email.md"
+          ],
+          "rank": 1,
+          "ms": 1640.295
+        },
+        {
+          "query": "Is it okay to attach a screenshot containing customer identifiers?",
+          "target": "policy",
+          "documents": [
+            "policy.md",
+            "mfa.md",
+            "password.md",
+            "software.md",
+            "account.md"
+          ],
+          "rank": 1,
+          "ms": 1677.29
+        },
+        {
+          "query": "May I include credentials in a support request?",
+          "target": "policy",
+          "documents": [
+            "policy.md",
+            "software.md",
+            "account.md",
+            "escalation.md",
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1627.115
+        },
+        {
+          "query": "I need an application not listed in the company catalog",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "password.md",
+            "policy.md"
+          ],
+          "rank": 1,
+          "ms": 1648.801
+        },
+        {
+          "query": "Who approves a new software installation?",
+          "target": "software",
+          "documents": [
+            "software.md",
+            "mfa.md",
+            "escalation.md",
+            "windows.md",
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1606.2
+        },
+        {
+          "query": "Remote access tunnel fails but websites load",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "account.md",
+            "windows.md",
+            "network.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1663.006
+        },
+        {
+          "query": "Should I reinstall my VPN client during a service outage?",
+          "target": "vpn",
+          "documents": [
+            "vpn.md",
+            "email.md",
+            "escalation.md",
+            "password.md",
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 1888.829
+        },
+        {
+          "query": "My Windows patch keeps failing after reboot",
+          "target": "windows",
+          "documents": [
+            "windows.md",
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 1874.074
+        },
+        {
+          "query": "What number identifies a failed Windows update?",
+          "target": "windows",
+          "documents": [
+            "windows.md",
+            "vpn.md",
+            "policy.md",
+            "mfa.md",
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1780.303
+        },
+        {
+          "query": "What is the cafeteria menu?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1638.735
+        },
+        {
+          "query": "When is the next lunar eclipse?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1682.52
+        },
+        {
+          "query": "How do I submit mileage expenses?",
+          "target": "",
+          "documents": [
+            "software.md"
+          ],
+          "rank": 0,
+          "ms": 1739.861
+        },
+        {
+          "query": "Who won the basketball game?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1739.035
+        }
+      ]
+    },
+    "rerank": {
+      "recall_at_5": 0.4166666666666667,
+      "precision_at_5": 0.08333333333333334,
+      "mrr": 0.4166666666666667,
+      "ndcg_at_5": 0.4166666666666667,
+      "irrelevant_query_abstention": 1,
+      "mean_query_ms": 1980.813607142857,
+      "cases": [
+        {
+          "query": "I am locked out after too many login attempts",
+          "target": "account",
+          "documents": [],
+          "rank": 0,
+          "ms": 1871.09
+        },
+        {
+          "query": "Where do I verify whether my identity has been disabled?",
+          "target": "account",
+          "documents": [],
+          "rank": 0,
+          "ms": 1987.87
+        },
+        {
+          "query": "Messages arrive in my browser but not on my desktop",
+          "target": "email",
+          "documents": [],
+          "rank": 0,
+          "ms": 1917.376
+        },
+        {
+          "query": "Outlook stopped synchronizing this morning",
+          "target": "email",
+          "documents": [],
+          "rank": 0,
+          "ms": 1890.95
+        },
+        {
+          "query": "What details should I record before handing an incident to another team?",
+          "target": "escalation",
+          "documents": [],
+          "rank": 0,
+          "ms": 2086.282
+        },
+        {
+          "query": "Who must confirm escalating a network ticket?",
+          "target": "escalation",
+          "documents": [
+            "escalation.md"
+          ],
+          "rank": 1,
+          "ms": 3080.288
+        },
+        {
+          "query": "Second screen stays black while laptop works",
+          "target": "hardware",
+          "documents": [],
+          "rank": 0,
+          "ms": 1825.067
+        },
+        {
+          "query": "Which cable should I check for a blank external display?",
+          "target": "hardware",
+          "documents": [
+            "hardware.md"
+          ],
+          "rank": 1,
+          "ms": 1738.611
+        },
+        {
+          "query": "Ubuntu says my home drive has no space",
+          "target": "linux",
+          "documents": [],
+          "rank": 0,
+          "ms": 1690.742
+        },
+        {
+          "query": "Can I delete system directories to reclaim storage on Linux?",
+          "target": "linux",
+          "documents": [
+            "linux.md"
+          ],
+          "rank": 1,
+          "ms": 1785.473
+        },
+        {
+          "query": "I did not initiate the authenticator notification",
+          "target": "mfa",
+          "documents": [
+            "mfa.md"
+          ],
+          "rank": 1,
+          "ms": 1810.042
+        },
+        {
+          "query": "I replaced the phone used for my second factor",
+          "target": "mfa",
+          "documents": [],
+          "rank": 0,
+          "ms": 1930.578
+        },
+        {
+          "query": "Wi-Fi keeps dropping but the ethernet connection works",
+          "target": "network",
+          "documents": [],
+          "rank": 0,
+          "ms": 2096.703
+        },
+        {
+          "query": "Should I compare connectivity on another wireless device?",
+          "target": "network",
+          "documents": [
+            "network.md"
+          ],
+          "rank": 1,
+          "ms": 2384.315
+        },
+        {
+          "query": "Forgot my corporate login secret and need a reset",
+          "target": "password",
+          "documents": [],
+          "rank": 0,
+          "ms": 2506.319
+        },
+        {
+          "query": "Where should I complete verification when resetting a password?",
+          "target": "password",
+          "documents": [
+            "password.md"
+          ],
+          "rank": 1,
+          "ms": 1908.098
+        },
+        {
+          "query": "Is it okay to attach a screenshot containing customer identifiers?",
+          "target": "policy",
+          "documents": [
+            "policy.md"
+          ],
+          "rank": 1,
+          "ms": 1901.232
+        },
+        {
+          "query": "May I include credentials in a support request?",
+          "target": "policy",
+          "documents": [],
+          "rank": 0,
+          "ms": 1967.617
+        },
+        {
+          "query": "I need an application not listed in the company catalog",
+          "target": "software",
+          "documents": [],
+          "rank": 0,
+          "ms": 1947.667
+        },
+        {
+          "query": "Who approves a new software installation?",
+          "target": "software",
+          "documents": [
+            "software.md"
+          ],
+          "rank": 1,
+          "ms": 2205.063
+        },
+        {
+          "query": "Remote access tunnel fails but websites load",
+          "target": "vpn",
+          "documents": [],
+          "rank": 0,
+          "ms": 2661.257
+        },
+        {
+          "query": "Should I reinstall my VPN client during a service outage?",
+          "target": "vpn",
+          "documents": [
+            "vpn.md"
+          ],
+          "rank": 1,
+          "ms": 1939.829
+        },
+        {
+          "query": "My Windows patch keeps failing after reboot",
+          "target": "windows",
+          "documents": [],
+          "rank": 0,
+          "ms": 1745.116
+        },
+        {
+          "query": "What number identifies a failed Windows update?",
+          "target": "windows",
+          "documents": [
+            "windows.md"
+          ],
+          "rank": 1,
+          "ms": 1811.236
+        },
+        {
+          "query": "What is the cafeteria menu?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1646.825
+        },
+        {
+          "query": "When is the next lunar eclipse?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1653.013
+        },
+        {
+          "query": "How do I submit mileage expenses?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1780.716
+        },
+        {
+          "query": "Who won the basketball game?",
+          "target": "",
+          "documents": [],
+          "rank": 0,
+          "ms": 1693.406
+        }
+      ]
+    }
+  }
+}

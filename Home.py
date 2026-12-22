@@ -22,7 +22,7 @@ if "principal" not in state:
 
 st.sidebar.title("SupportIQ")
 view = st.sidebar.radio("Workspace", ["Support chat", "My tickets"])
-st.sidebar.caption("Offline demo · fictional company runbooks. No model or external service is called.")
+st.sidebar.caption(f"Fictional company runbooks · {desk.mode} retrieval · local demo")
 if view == "Support chat":
     st.title("Support chat")
     st.caption("Describe your IT issue to find matching runbook excerpts.")
@@ -34,6 +34,8 @@ if view == "Support chat":
         reply = turn["answer"]
         if turn["citations"]:
             reply += "\n\nSource: " + ", ".join(turn["citations"])
+        if turn.get("provider_status"):
+            reply += "\nInference: " + turn["provider"] + " · " + turn["provider_status"]
         st.chat_message("assistant").text(reply + "\nTool: " + turn["tool"])
 else:
     st.title("My tickets")

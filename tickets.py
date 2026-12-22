@@ -158,16 +158,30 @@ class TicketStore:
         question = question.strip()
         if not 1 <= len(question) <= 2000 or not 1 <= len(request_id.strip()) <= 80:
             raise ValueError("Invalid question or request ID")
+        def read_state(db, owner):
+            turns = select(ChatTurn).where(ChatTurn.owner == owner)
+            existing = db.scalar(turns.where(ChatTurn.request_id == request_id))
+            if existing is not None and existing.result["question"] != question:
+                raise ValueError("Request ID was used for another message")
+            latest = db.scalar(turns.order_by(ChatTurn.id.desc()).limit(1))
+            return existing, latest
+
+        with Session(self.engine) as db:
+            owner = self._owner(db, token)
+            existing, latest = read_state(db, owner)
+            if existing:
+                return existing.result
+            previous_id = latest.id if latest else None
+            topic = latest.result["topic"] if latest else ""
+        # Never hold a ticket database writer lock while a model or retriever runs.
+        result = run({"question": question, "previous_topic": topic})
         with Session(self.engine) as db, db.begin():
             owner = self._locked_owner(db, token)
-            turns = select(ChatTurn.result).where(ChatTurn.owner == owner)
-            existing = db.scalar(turns.where(ChatTurn.request_id == request_id))
-            if existing is not None:
-                if existing["question"] != question:
-                    raise ValueError("Request ID was used for another message")
-                return existing
-            previous = db.scalar(turns.order_by(ChatTurn.id.desc()).limit(1))
-            result = run({"question": question, "previous_topic": previous["topic"] if previous else ""})
+            existing, latest = read_state(db, owner)
+            if existing:
+                return existing.result
+            if (latest.id if latest else None) != previous_id:
+                raise ValueError("Conversation changed; retry this turn using the same request ID")
             db.add(ChatTurn(owner=owner, request_id=request_id, result=result))
             return result
 
