@@ -22,7 +22,7 @@ def normalize(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
-def main():
+def load_split():
     source = ROOT / "data/raw/tasksource"
     train = pq.read_table(source / "train.parquet")
     test = pq.read_table(source / "test.parquet")
@@ -34,6 +34,11 @@ def main():
     matrix = audit.fit_transform(train_text)
     similarity = matrix @ audit.transform(test_text).T
     keep = similarity.max(axis=1).toarray().ravel() < 0.90
+    return train, test, labels, train_text, test_text, keep
+
+
+def main():
+    train, test, labels, train_text, test_text, keep = load_split()
     model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
                           LogisticRegression(class_weight="balanced", max_iter=500, random_state=42))
     start = perf_counter()

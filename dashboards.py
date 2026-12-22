@@ -65,9 +65,11 @@ def analytics(desk, principal):
 
 def model_performance():
     st.title("ML model performance")
-    data = json.loads((ARTIFACTS / "baseline.json").read_text(encoding="utf-8"))
+    reports = {"TF-IDF / logistic regression": "baseline.json", "Fine-tuned BERT-Tiny": "bert.json"}
+    label = st.selectbox("Classifier", list(reports))
+    data = json.loads((ARTIFACTS / reports[label]).read_text(encoding="utf-8"))
     scores = data["metrics"]
-    st.caption(f"TF-IDF / logistic regression · {data['train_rows_retained']} training tickets · "
+    st.caption(f"{label} · {data['train_rows_retained']} training tickets · "
                f"{data['unchanged_test_rows']} held-out tickets")
     a, b, c = st.columns(3)
     a.metric("Macro-F1", f"{scores['macro avg']['f1-score']:.3f}")
@@ -77,7 +79,7 @@ def model_performance():
     st.subheader("Confusion matrix")
     st.caption("Rows: actual category. Columns: predicted category.")
     st.dataframe(pd.DataFrame(data["confusion_matrix"], index=data["labels"], columns=data["labels"]))
-    st.write("The baseline is below the 0.85 macro-F1 target. Suggestions do not authorize actions.")
+    st.write("Neither classifier met the 0.85 macro-F1 target. The smaller, faster baseline remains the optional suggestion model.")
 
 
 def evaluation(desk, principal):

@@ -12,12 +12,12 @@ from knowledge import search
 class Reranker:
     def __init__(self, folder):
         import onnxruntime as ort
-        from tokenizers import Padding, Tokenizer, Truncation
+        from tokenizers import Tokenizer
 
         tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
-        tokenizer.padding = Padding()
-        tokenizer.truncation = Truncation(max_length=384)
-        self.tokenizer = tokenizer.compile()
+        tokenizer.enable_padding()
+        tokenizer.enable_truncation(max_length=384)
+        self.tokenizer = tokenizer
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         self.session = ort.InferenceSession(str(folder / "model_quint8_avx2.onnx"),

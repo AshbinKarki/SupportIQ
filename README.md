@@ -51,3 +51,7 @@ On a free local Docker installation, set SUPPORTIQ_DB_PASSWORD to a fresh alphan
 Run python -m evaluation.contracts for the 168 combinations of ticket lifecycle state, principal and action; python -m evaluation.workflows for 36 diagnostic, follow-up and source-grounding checks. [Contract results](artifacts/contracts.json) and [workflow results](artifacts/workflow.json) contain individual expectations, outcomes and timings. These are scripted cases, not independent employee incidents. An additional 28 retrieval queries are compared across four modes; do not count reruns as new scenarios.
 
 Authenticated POST /tools/{name} dispatches a closed set of validated IT tools; GET /tool-runs returns only the current principal's recent execution metadata. Chat accepts /create, /ticket, /escalate, /account, /diagnostics, and /similar. Approving an escalation remains a separate human action in My tickets.
+
+### CPU Transformer comparison
+
+Install the optional requirements-training.txt into the project venv. Run scripts/acquire_bert.ps1, then python -m ml.train_transformer after acquiring the ticket data. This fine-tunes [Google BERT-Tiny](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2) locally for four epochs. The [measured Transformer report](artifacts/bert.json) scored 0.406 macro-F1 vs 0.475 for logistic regression on the same 657 held-out tickets. Two training runs reproduced the confusion matrix. The compact baseline remains the suggestion model; neither classifier should independently route sensitive incidents.
