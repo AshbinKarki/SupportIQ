@@ -1,0 +1,140 @@
+{
+  "dataset": "tasksource/it-support-tickets",
+  "original_train": 1572,
+  "train_rows_retained": 1327,
+  "unchanged_test_rows": 657,
+  "training_seconds": 0.19270919999689795,
+  "batch_ms_per_ticket": 0.04392694062595872,
+  "compressed_model_bytes": 239246,
+  "labels": [
+    "Active Directory",
+    "Computer-Services",
+    "EOL",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general"
+  ],
+  "metrics": {
+    "Active Directory": {
+      "precision": 0.17777777777777778,
+      "recall": 0.4897959183673469,
+      "f1-score": 0.2608695652173913,
+      "support": 49.0
+    },
+    "Computer-Services": {
+      "precision": 0.7741935483870968,
+      "recall": 0.5853658536585366,
+      "f1-score": 0.6666666666666666,
+      "support": 41.0
+    },
+    "EOL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 58.0
+    },
+    "Fileservice": {
+      "precision": 0.9913793103448276,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.905511811023622,
+      "support": 138.0
+    },
+    "O365": {
+      "precision": 0.37037037037037035,
+      "recall": 0.8695652173913043,
+      "f1-score": 0.5194805194805194,
+      "support": 92.0
+    },
+    "Software": {
+      "precision": 0.42857142857142855,
+      "recall": 0.41379310344827586,
+      "f1-score": 0.42105263157894735,
+      "support": 58.0
+    },
+    "Support general": {
+      "precision": 0.8640776699029126,
+      "recall": 0.40271493212669685,
+      "f1-score": 0.5493827160493827,
+      "support": 221.0
+    },
+    "accuracy": 0.5418569254185692,
+    "macro avg": {
+      "precision": 0.5151957293363448,
+      "recall": 0.5135097654750705,
+      "f1-score": 0.4747091300023613,
+      "support": 657.0
+    },
+    "weighted avg": {
+      "precision": 0.6501609945240927,
+      "recall": 0.5418569254185692,
+      "f1-score": 0.5459717087076799,
+      "support": 657.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      24,
+      0,
+      0,
+      0,
+      15,
+      4,
+      6
+    ],
+    [
+      0,
+      24,
+      0,
+      0,
+      12,
+      3,
+      2
+    ],
+    [
+      58,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      0,
+      115,
+      15,
+      2,
+      2
+    ],
+    [
+      5,
+      1,
+      0,
+      0,
+      80,
+      2,
+      4
+    ],
+    [
+      4,
+      3,
+      0,
+      0,
+      27,
+      24,
+      0
+    ],
+    [
+      41,
+      2,
+      0,
+      1,
+      67,
+      21,
+      89
+    ]
+  ]
+}

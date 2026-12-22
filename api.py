@@ -1,0 +1,81 @@
+﻿"""SupportIQ local HTTP API. Use loopback for the offline portfolio demo."""
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, Field
+from starlette.responses import JSONResponse
+
+from support import Support
+
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.support = Support()
+    yield
+    app.state.support.tickets.engine.dispose()
+
+
+app = FastAPI(title="SupportIQ", lifespan=lifespan)
+
+
+@app.exception_handler(PermissionError)
+async def unauthorized(request, exc):
+    return JSONResponse({"detail": "Invalid session"}, status_code=401)
+
+
+@app.exception_handler(LookupError)
+async def missing(request, exc):
+    return JSONResponse({"detail": "Ticket not found"}, status_code=404)
+
+
+@app.exception_handler(ValueError)
+async def invalid(request, exc):
+    return JSONResponse({"detail": str(exc)}, status_code=400)
+
+
+class TicketInput(BaseModel):
+    subject: str = Field(min_length=1, max_length=240)
+    request_id: str = Field(min_length=1, max_length=80)
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+
+
+def token(credentials: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())]):
+    return credentials.credentials
+
+
+Principal = Annotated[str, Depends(token)]
+
+
+@app.post("/sessions", status_code=201)
+def session():
+    return {"token": app.state.support.tickets.new_session()}
+
+
+@app.post("/knowledge/search")
+def lookup(data: Question):
+    return {"mode": "offline-keyword", "evidence": app.state.support.lookup(data.question)}
+
+
+@app.post("/tickets")
+def create(data: TicketInput, principal: Principal):
+    return app.state.support.tickets.create(principal, data.request_id, data.subject)
+
+
+@app.get("/tickets")
+def tickets(principal: Principal):
+    return app.state.support.tickets.list(principal)
+
+
+@app.get("/tickets/{ticket_id}/history")
+def history(ticket_id: str, principal: Principal):
+    return app.state.support.tickets.history(principal, ticket_id)
+
+
+@app.post("/tickets/{ticket_id}/resolve")
+def resolve(ticket_id: str, principal: Principal):
+    return app.state.support.tickets.resolve(principal, ticket_id)
