@@ -8,6 +8,7 @@ from semantic import MODEL_FOLDER, Reranker, SemanticIndex
 from knowledge import ROOT, ingest, search
 from tickets import TicketStore
 from workflow import build_workflow
+from tool_registry import Tools
 
 
 class Support:
@@ -15,6 +16,7 @@ class Support:
         self.workflow = build_workflow(self.lookup)
         self.kb_path = Path(os.getenv("SUPPORTIQ_KB_PATH", "supportiq.sqlite"))
         self.tickets = TicketStore(os.getenv("DATABASE_URL", "sqlite:///tickets.sqlite"))
+        self.tools = Tools(self)
         self.mode = os.getenv("SUPPORTIQ_RETRIEVAL", "lexical")
         if self.mode not in {"lexical", "dense", "hybrid", "rerank"}:
             raise ValueError("Invalid SUPPORTIQ_RETRIEVAL setting")
@@ -35,7 +37,33 @@ class Support:
             return [{"citation": ref, "excerpt": body} for _, ref, body in rows]
 
     def chat(self, token, request_id, question):
-        return self.tickets.chat(token, request_id, question, self.workflow.invoke)
+        def run(state):
+            command, _, argument = state["question"].partition(" ")
+            if not command.startswith("/"):
+                return self.workflow.invoke(state)
+            actions = {
+                "/create": ("create_ticket", {"request_id": request_id, "subject": argument}),
+                "/ticket": ("get_ticket_status", {"ticket_id": argument}),
+                "/escalate": ("request_human_approval", {"ticket_id": argument}),
+                "/account": ("check_user_account", {}),
+                "/diagnostics": ("run_network_diagnostics", {}),
+                "/similar": ("detect_duplicate_ticket", {"subject": argument}),
+            }
+            if command not in actions:
+                return {**state, "topic": "", "answer": "Available commands: " + ", ".join(actions),
+                        "tool": "none", "citations": []}
+            name, args = actions[command]
+            try:
+                result = self.tools.execute(token, name, args)
+                details = [", ".join(f"{k}: {v}" for k, v in r.items()) for r in result["records"]]
+                answer = "\n".join([result["summary"], *details])
+                if command == "/escalate":
+                    answer += "\nReview the proposed team under My tickets."
+            except (ValueError, LookupError):
+                answer = "No action completed. Check the arguments and that the ticket belongs to you."
+            return {**state, "topic": "", "answer": answer, "tool": name, "citations": []}
+
+        return self.tickets.chat(token, request_id, question, run)
 
     def catalog(self):
         with closing(sqlite3.connect(self.kb_path)) as db:

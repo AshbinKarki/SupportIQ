@@ -102,3 +102,38 @@ class EntryPoints(unittest.TestCase):
             self.assertEqual(client.get("/tickets", headers=auth).json()[0]["priority"], "High")
             data["impact"] = "company blocked"
             self.assertEqual(client.post("/tickets", headers=auth, json=data).status_code, 400)
+
+    def test_registry_and_safe_chat_commands(self):
+        with TestClient(app) as client:
+            auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            def call(tool, args):
+                return client.post("/tools/" + tool, headers=auth, json=args)
+            for tool, args in [
+                ("search_knowledge_base", {"query": "MFA"}), ("classify_issue", {"subject": "Outlook"}),
+                ("check_service_status", {"service": "vpn"}), ("check_user_account", {}),
+                ("run_network_diagnostics", {})]:
+                with self.subTest(tool=tool):
+                    self.assertEqual(call(tool, args).status_code, 200)
+            ticket = call("create_ticket", {"subject": "VPN offline", "request_id": "1"}).json()["records"][0]
+            ref = {"ticket_id": ticket["id"]}
+            self.assertEqual(call("get_ticket_status", ref).json()["records"][0]["status"], "open")
+            self.assertEqual(call("detect_duplicate_ticket", {"subject": "VPN offline"}).json()["records"][0],
+                             {"ticket_id": ticket["id"], "similarity": 1.0})
+            self.assertEqual(call("request_human_approval", ref).json()["records"][0]["state"], "pending")
+            self.assertEqual(call("assign_support_team", ref).status_code, 400)
+            self.assertEqual(call("escalate_ticket", ref).status_code, 400)
+            self.assertEqual(call("approve", ref).status_code, 400)
+            self.assertEqual(call("check_user_account", {"owner": "another"}).status_code, 400)
+            client.post("/tickets/" + ref["ticket_id"] + "/escalation/decision", headers=auth,
+                        json={"decision": "approve"}).raise_for_status()
+            for name in ("escalate_ticket", "assign_support_team"):
+                self.assertEqual(call(name, ref).json()["records"][0]["assigned_team"], "Network support")
+            self.assertEqual(call("update_ticket", ref).json()["records"][0]["status"], "resolved")
+            runs = client.get("/tool-runs", headers=auth).json()
+            self.assertEqual(sum(run["outcome"] == "error" for run in runs), 4)
+            self.assertTrue(all("subject" not in run for run in runs))
+            payload = {"question": "/create New chat ticket", "request_id": "chat-test"}
+            for _ in range(2):
+                result = client.post("/conversation/turns", headers=auth, json=payload).json()
+                self.assertEqual(result["tool"], "create_ticket")
+            self.assertEqual(len(client.get("/tickets", headers=auth).json()), 2)

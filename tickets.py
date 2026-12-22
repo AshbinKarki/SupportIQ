@@ -8,7 +8,7 @@ from uuid import uuid4
 from database import upgrade
 from triage import IMPACT_PRIORITY, category
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy import JSON, create_engine, event, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import NullPool
@@ -66,6 +66,16 @@ class Escalation(Base):
     ticket_id = Column(ForeignKey("tickets.id"), primary_key=True)
     team = Column(String(64), nullable=False)
     state = Column(String(16), nullable=False, default="pending")
+
+
+class ToolRun(Base):
+    __tablename__ = "tool_runs"
+    id = Column(Integer, primary_key=True)
+    owner = Column(ForeignKey("accounts.id"), nullable=False, index=True)
+    tool = Column(String(40), nullable=False)
+    outcome = Column(String(24), nullable=False)
+    elapsed_ms = Column(Float, nullable=False)
+    created = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
 
 
 class TicketStore:
@@ -252,3 +262,22 @@ class TicketStore:
             events = db.execute(select(TicketEvent.ticket_id, TicketEvent.description, TicketEvent.created)
                                 .join(Ticket).where(Ticket.owner == owner).order_by(TicketEvent.id))
             return [dict(event._mapping) for event in events]
+
+    def principal(self, token):
+        with Session(self.engine) as db:
+            return self._owner(db, token)
+
+    def ticket(self, token, ticket_id):
+        with Session(self.engine) as db:
+            return self.snapshot(self._ticket(db, token, ticket_id))
+
+    def record_tool(self, owner, tool, outcome, elapsed):
+        with Session(self.engine) as db, db.begin():
+            db.add(ToolRun(owner=owner, tool=tool, outcome=outcome, elapsed_ms=elapsed))
+
+    def tool_runs(self, token):
+        with Session(self.engine) as db:
+            owner = self._owner(db, token)
+            rows = db.execute(select(ToolRun.tool, ToolRun.outcome, ToolRun.elapsed_ms, ToolRun.created)
+                              .where(ToolRun.owner == owner).order_by(ToolRun.id.desc()).limit(100))
+            return [dict(r._mapping) for r in rows]

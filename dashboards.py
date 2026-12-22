@@ -88,6 +88,10 @@ def evaluation(desk, principal):
                                for k, values in report["modes"].items()}).T)
     mode = st.selectbox("Inspect query results", list(report["modes"]))
     st.dataframe(report["modes"][mode]["cases"])
+    runs = desk.tickets.tool_runs(principal)
+    if runs:
+        st.subheader("Recent tool executions")
+        st.dataframe(runs)
     st.subheader("This session's completed turns")
     turns = desk.tickets.transcript(principal)
     if turns:

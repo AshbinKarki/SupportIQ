@@ -112,3 +112,12 @@ def request_escalation(ticket_id: str, principal: Principal):
 @app.post("/tickets/{ticket_id}/escalation/decision")
 def decide_escalation(ticket_id: str, data: ApprovalDecision, principal: Principal):
     return app.state.support.tickets.escalation(principal, ticket_id, data.decision)
+
+@app.post("/tools/{name}")
+def execute_tool(name: str, arguments: dict, principal: Principal):
+    return app.state.support.tools.execute(principal, name, arguments)
+
+
+@app.get("/tool-runs")
+def tool_runs(principal: Principal):
+    return app.state.support.tickets.tool_runs(principal)

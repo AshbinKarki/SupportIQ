@@ -28,7 +28,7 @@ view = st.sidebar.radio("Workspace", ["Support chat", "My tickets", "Overview", 
 st.sidebar.caption(f"Fictional company runbooks · {desk.mode} retrieval · local demo")
 if view == "Support chat":
     st.title("Support chat")
-    st.caption("Describe your IT issue to find matching runbook excerpts.")
+    st.caption("Describe an issue, or use /create followed by a summary, /ticket ID, /escalate ID, /account, /diagnostics or /similar followed by a summary.")
     if question := st.chat_input("Ask about your IT issue", max_chars=2000):
         desk.chat(state.principal, state.turn_id, question)
         state.turn_id = str(uuid4())
