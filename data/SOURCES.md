@@ -9,3 +9,9 @@ The 12 runbooks in knowledge_base are original fictional demonstration procedure
 | [Mendeley Help Desk Tickets v3](https://data.mendeley.com/datasets/btm76zndnt/3) | Issues, change history, snapshots and a scored sample. Snapshots can repeat an incident. Redistribution terms not confirmed in this review; no files imported. |
 
 Microsoft Learn, Ubuntu Help and Cisco Support content has not been copied. Verify terms per document before any future import.
+
+## Sources used in the measured experiments
+
+The Tasksource snapshot pinned by scripts/acquire_tickets.py was used for both classifiers. Training replaces email addresses, URLs and digits, normalizes case and removes punctuation; original train/test membership is retained except for excluded training overlaps. No raw ticket or trained model is redistributed here. The project license applies to original project materials, not to third-party data, model weights or libraries.
+
+The [Ubuntu help index](https://help.ubuntu.com/) links its legal notices; [Microsoft Learn terms](https://learn.microsoft.com/en-us/legal/termsofuse) and [Cisco site terms](https://www.cisco.com/c/en/us/about/legal/terms-conditions.html) do not justify treating every linked asset as freely redistributable. The repository uses original fictional runbooks instead of importing these sites. No vendor article was used as labeled ground truth.

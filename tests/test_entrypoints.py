@@ -40,6 +40,10 @@ class EntryPoints(unittest.TestCase):
         try:
             ui.chat_input[0].set_value("MFA prompts").run()
             self.assertIn("mfa.md@v1", ui.chat_message[-1].text[0].value)
+            ui.chat_input[0].set_value("/diagnostics").run()
+            ui.radio[0].set_value("Evaluation").run()
+            self.assertIn("1/1 registered calls succeeded", " ".join(item.value for item in ui.caption))
+            self.assertEqual(ui.dataframe[-1].value.iloc[-1]["Tool outcome"], "ok")
             ui.radio[0].set_value("My tickets").run()
             ui.text_input[0].set_value("Laptop screen")
             ui.button[0].click().run()

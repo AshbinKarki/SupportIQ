@@ -3,6 +3,6 @@
   "workload": "40 public knowledge lookups over loopback HTTP, same fictional query",
   "concurrency": 4,
   "successful_correct_responses": 40,
-  "requests_per_second": 197.06,
-  "p95_ms": 24.63
+  "requests_per_second": 234.11,
+  "p95_ms": 32.2
 }

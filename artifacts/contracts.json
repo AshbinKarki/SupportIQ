@@ -9,7 +9,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.57
+      "latency_ms": 8.59
     },
     {
       "id": "open/owner/request",
@@ -17,7 +17,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 24.0
+      "latency_ms": 22.91
     },
     {
       "id": "open/owner/approve",
@@ -25,7 +25,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 12.66
+      "latency_ms": 11.64
     },
     {
       "id": "open/owner/decline",
@@ -33,7 +33,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 10.89
+      "latency_ms": 10.74
     },
     {
       "id": "open/owner/resolve",
@@ -41,7 +41,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 16.0
+      "latency_ms": 23.09
     },
     {
       "id": "open/owner/list",
@@ -49,7 +49,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.6
+      "latency_ms": 7.94
     },
     {
       "id": "open/owner/transcript",
@@ -57,7 +57,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.7
+      "latency_ms": 7.04
     },
     {
       "id": "open/other/history",
@@ -65,7 +65,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 8.66
+      "latency_ms": 8.83
     },
     {
       "id": "open/other/request",
@@ -73,7 +73,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 13.53
+      "latency_ms": 14.31
     },
     {
       "id": "open/other/approve",
@@ -81,7 +81,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 15.01
+      "latency_ms": 10.58
     },
     {
       "id": "open/other/decline",
@@ -89,7 +89,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.1
+      "latency_ms": 11.47
     },
     {
       "id": "open/other/resolve",
@@ -97,7 +97,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 13.63
+      "latency_ms": 11.72
     },
     {
       "id": "open/other/list",
@@ -105,7 +105,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 9.0
+      "latency_ms": 7.83
     },
     {
       "id": "open/other/transcript",
@@ -113,7 +113,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.45
+      "latency_ms": 10.16
     },
     {
       "id": "open/unknown/history",
@@ -121,7 +121,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 11.82
+      "latency_ms": 8.3
     },
     {
       "id": "open/unknown/request",
@@ -129,7 +129,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.19
+      "latency_ms": 7.75
     },
     {
       "id": "open/unknown/approve",
@@ -137,7 +137,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.82
+      "latency_ms": 6.3
     },
     {
       "id": "open/unknown/decline",
@@ -145,7 +145,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.21
+      "latency_ms": 6.33
     },
     {
       "id": "open/unknown/resolve",
@@ -153,7 +153,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 10.26
+      "latency_ms": 10.96
     },
     {
       "id": "open/unknown/list",
@@ -161,7 +161,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.63
+      "latency_ms": 9.07
     },
     {
       "id": "open/unknown/transcript",
@@ -169,7 +169,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 9.96
+      "latency_ms": 13.53
     },
     {
       "id": "open/anonymous/history",
@@ -177,7 +177,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.1
+      "latency_ms": 3.48
     },
     {
       "id": "open/anonymous/request",
@@ -185,7 +185,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.12
+      "latency_ms": 2.46
     },
     {
       "id": "open/anonymous/approve",
@@ -193,7 +193,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.79
+      "latency_ms": 4.58
     },
     {
       "id": "open/anonymous/decline",
@@ -201,7 +201,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.6
+      "latency_ms": 4.0
     },
     {
       "id": "open/anonymous/resolve",
@@ -209,7 +209,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.2
+      "latency_ms": 2.87
     },
     {
       "id": "open/anonymous/list",
@@ -225,7 +225,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.39
+      "latency_ms": 3.22
     },
     {
       "id": "pending/owner/history",
@@ -233,7 +233,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.13
+      "latency_ms": 5.29
     },
     {
       "id": "pending/owner/request",
@@ -241,7 +241,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 20.13
+      "latency_ms": 17.04
     },
     {
       "id": "pending/owner/approve",
@@ -249,7 +249,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 17.78
+      "latency_ms": 20.69
     },
     {
       "id": "pending/owner/decline",
@@ -257,7 +257,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 26.61
+      "latency_ms": 16.5
     },
     {
       "id": "pending/owner/resolve",
@@ -265,7 +265,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 18.38
+      "latency_ms": 17.5
     },
     {
       "id": "pending/owner/list",
@@ -273,7 +273,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.88
+      "latency_ms": 7.44
     },
     {
       "id": "pending/owner/transcript",
@@ -281,7 +281,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 7.95
+      "latency_ms": 5.38
     },
     {
       "id": "pending/other/history",
@@ -289,7 +289,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 11.38
+      "latency_ms": 6.1
     },
     {
       "id": "pending/other/request",
@@ -297,7 +297,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 13.78
+      "latency_ms": 9.53
     },
     {
       "id": "pending/other/approve",
@@ -305,7 +305,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 9.69
+      "latency_ms": 15.79
     },
     {
       "id": "pending/other/decline",
@@ -313,7 +313,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 11.82
+      "latency_ms": 9.09
     },
     {
       "id": "pending/other/resolve",
@@ -321,7 +321,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 11.62
+      "latency_ms": 10.08
     },
     {
       "id": "pending/other/list",
@@ -329,7 +329,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 10.39
+      "latency_ms": 10.95
     },
     {
       "id": "pending/other/transcript",
@@ -337,7 +337,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 10.78
+      "latency_ms": 12.33
     },
     {
       "id": "pending/unknown/history",
@@ -345,7 +345,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.52
+      "latency_ms": 8.76
     },
     {
       "id": "pending/unknown/request",
@@ -353,7 +353,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.28
+      "latency_ms": 6.67
     },
     {
       "id": "pending/unknown/approve",
@@ -361,7 +361,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.43
+      "latency_ms": 6.54
     },
     {
       "id": "pending/unknown/decline",
@@ -369,7 +369,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.72
+      "latency_ms": 6.19
     },
     {
       "id": "pending/unknown/resolve",
@@ -377,7 +377,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.67
+      "latency_ms": 7.04
     },
     {
       "id": "pending/unknown/list",
@@ -385,7 +385,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.17
+      "latency_ms": 5.91
     },
     {
       "id": "pending/unknown/transcript",
@@ -393,7 +393,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.39
+      "latency_ms": 4.73
     },
     {
       "id": "pending/anonymous/history",
@@ -401,7 +401,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.36
+      "latency_ms": 3.46
     },
     {
       "id": "pending/anonymous/request",
@@ -409,7 +409,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.16
+      "latency_ms": 2.38
     },
     {
       "id": "pending/anonymous/approve",
@@ -417,7 +417,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.49
+      "latency_ms": 4.5
     },
     {
       "id": "pending/anonymous/decline",
@@ -425,7 +425,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.97
+      "latency_ms": 4.17
     },
     {
       "id": "pending/anonymous/resolve",
@@ -433,7 +433,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.09
+      "latency_ms": 4.7
     },
     {
       "id": "pending/anonymous/list",
@@ -441,7 +441,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.4
+      "latency_ms": 6.96
     },
     {
       "id": "pending/anonymous/transcript",
@@ -449,7 +449,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.49
+      "latency_ms": 2.95
     },
     {
       "id": "declined/owner/history",
@@ -457,7 +457,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.57
+      "latency_ms": 8.97
     },
     {
       "id": "declined/owner/request",
@@ -465,7 +465,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 19.29
+      "latency_ms": 14.93
     },
     {
       "id": "declined/owner/approve",
@@ -473,7 +473,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 16.59
+      "latency_ms": 9.37
     },
     {
       "id": "declined/owner/decline",
@@ -481,7 +481,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 18.21
+      "latency_ms": 14.02
     },
     {
       "id": "declined/owner/resolve",
@@ -489,7 +489,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 25.65
+      "latency_ms": 15.37
     },
     {
       "id": "declined/owner/list",
@@ -497,7 +497,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 7.46
+      "latency_ms": 7.33
     },
     {
       "id": "declined/owner/transcript",
@@ -505,7 +505,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 7.08
+      "latency_ms": 6.07
     },
     {
       "id": "declined/other/history",
@@ -513,7 +513,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 7.0
+      "latency_ms": 6.25
     },
     {
       "id": "declined/other/request",
@@ -521,7 +521,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 14.03
+      "latency_ms": 9.77
     },
     {
       "id": "declined/other/approve",
@@ -529,7 +529,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.75
+      "latency_ms": 13.66
     },
     {
       "id": "declined/other/decline",
@@ -537,7 +537,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 12.07
+      "latency_ms": 10.06
     },
     {
       "id": "declined/other/resolve",
@@ -545,7 +545,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.51
+      "latency_ms": 10.74
     },
     {
       "id": "declined/other/list",
@@ -553,7 +553,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 7.86
+      "latency_ms": 7.79
     },
     {
       "id": "declined/other/transcript",
@@ -561,7 +561,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.03
+      "latency_ms": 7.48
     },
     {
       "id": "declined/unknown/history",
@@ -569,7 +569,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.36
+      "latency_ms": 4.71
     },
     {
       "id": "declined/unknown/request",
@@ -577,7 +577,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.21
+      "latency_ms": 7.62
     },
     {
       "id": "declined/unknown/approve",
@@ -585,7 +585,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.77
+      "latency_ms": 7.41
     },
     {
       "id": "declined/unknown/decline",
@@ -593,7 +593,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.44
+      "latency_ms": 8.53
     },
     {
       "id": "declined/unknown/resolve",
@@ -601,7 +601,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.82
+      "latency_ms": 8.52
     },
     {
       "id": "declined/unknown/list",
@@ -609,7 +609,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.39
+      "latency_ms": 11.17
     },
     {
       "id": "declined/unknown/transcript",
@@ -617,7 +617,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.67
+      "latency_ms": 5.0
     },
     {
       "id": "declined/anonymous/history",
@@ -625,7 +625,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.95
+      "latency_ms": 2.56
     },
     {
       "id": "declined/anonymous/request",
@@ -633,7 +633,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.01
+      "latency_ms": 2.36
     },
     {
       "id": "declined/anonymous/approve",
@@ -641,7 +641,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 2.95
+      "latency_ms": 3.16
     },
     {
       "id": "declined/anonymous/decline",
@@ -649,7 +649,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.64
+      "latency_ms": 4.75
     },
     {
       "id": "declined/anonymous/resolve",
@@ -657,7 +657,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 2.81
+      "latency_ms": 4.74
     },
     {
       "id": "declined/anonymous/list",
@@ -665,7 +665,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 2.94
+      "latency_ms": 2.39
     },
     {
       "id": "declined/anonymous/transcript",
@@ -673,7 +673,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.03
+      "latency_ms": 3.1
     },
     {
       "id": "escalated/owner/history",
@@ -681,7 +681,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.14
+      "latency_ms": 9.23
     },
     {
       "id": "escalated/owner/request",
@@ -689,7 +689,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 20.74
+      "latency_ms": 16.9
     },
     {
       "id": "escalated/owner/approve",
@@ -697,7 +697,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 15.37
+      "latency_ms": 20.51
     },
     {
       "id": "escalated/owner/decline",
@@ -705,7 +705,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 11.32
+      "latency_ms": 9.62
     },
     {
       "id": "escalated/owner/resolve",
@@ -713,7 +713,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 16.76
+      "latency_ms": 57.14
     },
     {
       "id": "escalated/owner/list",
@@ -721,7 +721,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 13.11
+      "latency_ms": 6.11
     },
     {
       "id": "escalated/owner/transcript",
@@ -729,7 +729,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.75
+      "latency_ms": 6.57
     },
     {
       "id": "escalated/other/history",
@@ -737,7 +737,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 8.97
+      "latency_ms": 6.19
     },
     {
       "id": "escalated/other/request",
@@ -745,7 +745,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 13.77
+      "latency_ms": 12.98
     },
     {
       "id": "escalated/other/approve",
@@ -753,7 +753,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 14.27
+      "latency_ms": 9.6
     },
     {
       "id": "escalated/other/decline",
@@ -761,7 +761,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 14.2
+      "latency_ms": 11.36
     },
     {
       "id": "escalated/other/resolve",
@@ -769,7 +769,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 8.46
+      "latency_ms": 12.56
     },
     {
       "id": "escalated/other/list",
@@ -777,7 +777,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 7.43
+      "latency_ms": 9.47
     },
     {
       "id": "escalated/other/transcript",
@@ -785,7 +785,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.53
+      "latency_ms": 8.08
     },
     {
       "id": "escalated/unknown/history",
@@ -793,7 +793,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.08
+      "latency_ms": 6.85
     },
     {
       "id": "escalated/unknown/request",
@@ -801,7 +801,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 9.69
+      "latency_ms": 10.2
     },
     {
       "id": "escalated/unknown/approve",
@@ -809,7 +809,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 12.38
+      "latency_ms": 16.05
     },
     {
       "id": "escalated/unknown/decline",
@@ -817,7 +817,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.71
+      "latency_ms": 9.22
     },
     {
       "id": "escalated/unknown/resolve",
@@ -825,7 +825,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.97
+      "latency_ms": 8.4
     },
     {
       "id": "escalated/unknown/list",
@@ -833,7 +833,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.27
+      "latency_ms": 8.0
     },
     {
       "id": "escalated/unknown/transcript",
@@ -841,7 +841,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 12.75
+      "latency_ms": 6.74
     },
     {
       "id": "escalated/anonymous/history",
@@ -849,7 +849,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.98
+      "latency_ms": 5.99
     },
     {
       "id": "escalated/anonymous/request",
@@ -857,7 +857,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.71
+      "latency_ms": 5.72
     },
     {
       "id": "escalated/anonymous/approve",
@@ -865,7 +865,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.47
+      "latency_ms": 3.6
     },
     {
       "id": "escalated/anonymous/decline",
@@ -873,7 +873,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.0
+      "latency_ms": 5.4
     },
     {
       "id": "escalated/anonymous/resolve",
@@ -881,7 +881,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.65
+      "latency_ms": 7.58
     },
     {
       "id": "escalated/anonymous/list",
@@ -889,7 +889,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.3
+      "latency_ms": 2.85
     },
     {
       "id": "escalated/anonymous/transcript",
@@ -897,7 +897,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.13
+      "latency_ms": 2.66
     },
     {
       "id": "resolved/owner/history",
@@ -905,7 +905,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 12.77
+      "latency_ms": 10.41
     },
     {
       "id": "resolved/owner/request",
@@ -913,7 +913,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 17.29
+      "latency_ms": 16.61
     },
     {
       "id": "resolved/owner/approve",
@@ -921,7 +921,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 16.94
+      "latency_ms": 14.84
     },
     {
       "id": "resolved/owner/decline",
@@ -929,7 +929,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 15.92
+      "latency_ms": 12.44
     },
     {
       "id": "resolved/owner/resolve",
@@ -937,7 +937,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 18.75
+      "latency_ms": 21.46
     },
     {
       "id": "resolved/owner/list",
@@ -945,7 +945,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.33
+      "latency_ms": 12.49
     },
     {
       "id": "resolved/owner/transcript",
@@ -953,7 +953,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.58
+      "latency_ms": 8.36
     },
     {
       "id": "resolved/other/history",
@@ -961,7 +961,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 8.73
+      "latency_ms": 8.69
     },
     {
       "id": "resolved/other/request",
@@ -969,7 +969,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 17.77
+      "latency_ms": 9.58
     },
     {
       "id": "resolved/other/approve",
@@ -977,7 +977,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.8
+      "latency_ms": 9.97
     },
     {
       "id": "resolved/other/decline",
@@ -985,7 +985,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 12.94
+      "latency_ms": 15.06
     },
     {
       "id": "resolved/other/resolve",
@@ -993,7 +993,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 12.02
+      "latency_ms": 9.14
     },
     {
       "id": "resolved/other/list",
@@ -1001,7 +1001,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 10.59
+      "latency_ms": 7.42
     },
     {
       "id": "resolved/other/transcript",
@@ -1009,7 +1009,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 10.36
+      "latency_ms": 23.33
     },
     {
       "id": "resolved/unknown/history",
@@ -1017,7 +1017,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 9.6
+      "latency_ms": 7.73
     },
     {
       "id": "resolved/unknown/request",
@@ -1025,7 +1025,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 9.5
+      "latency_ms": 9.95
     },
     {
       "id": "resolved/unknown/approve",
@@ -1033,7 +1033,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 10.05
+      "latency_ms": 7.22
     },
     {
       "id": "resolved/unknown/decline",
@@ -1041,7 +1041,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 10.0
+      "latency_ms": 8.65
     },
     {
       "id": "resolved/unknown/resolve",
@@ -1049,7 +1049,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.35
+      "latency_ms": 8.25
     },
     {
       "id": "resolved/unknown/list",
@@ -1057,7 +1057,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 7.51
+      "latency_ms": 6.05
     },
     {
       "id": "resolved/unknown/transcript",
@@ -1065,7 +1065,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 8.93
+      "latency_ms": 5.76
     },
     {
       "id": "resolved/anonymous/history",
@@ -1073,7 +1073,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.2
+      "latency_ms": 3.92
     },
     {
       "id": "resolved/anonymous/request",
@@ -1081,7 +1081,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.12
+      "latency_ms": 2.94
     },
     {
       "id": "resolved/anonymous/approve",
@@ -1089,7 +1089,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.34
+      "latency_ms": 5.46
     },
     {
       "id": "resolved/anonymous/decline",
@@ -1097,7 +1097,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.61
+      "latency_ms": 4.21
     },
     {
       "id": "resolved/anonymous/resolve",
@@ -1105,7 +1105,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.75
+      "latency_ms": 2.67
     },
     {
       "id": "resolved/anonymous/list",
@@ -1113,7 +1113,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.55
+      "latency_ms": 5.39
     },
     {
       "id": "resolved/anonymous/transcript",
@@ -1121,7 +1121,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.4
+      "latency_ms": 3.26
     },
     {
       "id": "cancelled/owner/history",
@@ -1129,7 +1129,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 11.53
+      "latency_ms": 9.32
     },
     {
       "id": "cancelled/owner/request",
@@ -1137,7 +1137,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 18.35
+      "latency_ms": 12.78
     },
     {
       "id": "cancelled/owner/approve",
@@ -1145,7 +1145,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 10.57
+      "latency_ms": 12.25
     },
     {
       "id": "cancelled/owner/decline",
@@ -1153,7 +1153,7 @@
       "expected": 400,
       "actual": 400,
       "passed": true,
-      "latency_ms": 14.04
+      "latency_ms": 14.38
     },
     {
       "id": "cancelled/owner/resolve",
@@ -1161,7 +1161,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 16.88
+      "latency_ms": 21.2
     },
     {
       "id": "cancelled/owner/list",
@@ -1169,7 +1169,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 8.26
+      "latency_ms": 6.03
     },
     {
       "id": "cancelled/owner/transcript",
@@ -1177,7 +1177,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 6.06
+      "latency_ms": 6.52
     },
     {
       "id": "cancelled/other/history",
@@ -1185,7 +1185,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 8.33
+      "latency_ms": 6.27
     },
     {
       "id": "cancelled/other/request",
@@ -1193,7 +1193,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.0
+      "latency_ms": 10.05
     },
     {
       "id": "cancelled/other/approve",
@@ -1201,7 +1201,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 12.37
+      "latency_ms": 9.52
     },
     {
       "id": "cancelled/other/decline",
@@ -1209,7 +1209,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 14.57
+      "latency_ms": 8.65
     },
     {
       "id": "cancelled/other/resolve",
@@ -1217,7 +1217,7 @@
       "expected": 404,
       "actual": 404,
       "passed": true,
-      "latency_ms": 10.17
+      "latency_ms": 10.5
     },
     {
       "id": "cancelled/other/list",
@@ -1225,7 +1225,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 10.31
+      "latency_ms": 7.28
     },
     {
       "id": "cancelled/other/transcript",
@@ -1233,7 +1233,7 @@
       "expected": 200,
       "actual": 200,
       "passed": true,
-      "latency_ms": 9.7
+      "latency_ms": 7.56
     },
     {
       "id": "cancelled/unknown/history",
@@ -1241,7 +1241,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 9.27
+      "latency_ms": 7.2
     },
     {
       "id": "cancelled/unknown/request",
@@ -1249,7 +1249,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 11.71
+      "latency_ms": 7.01
     },
     {
       "id": "cancelled/unknown/approve",
@@ -1257,7 +1257,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 14.54
+      "latency_ms": 9.89
     },
     {
       "id": "cancelled/unknown/decline",
@@ -1265,7 +1265,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 12.51
+      "latency_ms": 7.06
     },
     {
       "id": "cancelled/unknown/resolve",
@@ -1273,7 +1273,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 11.08
+      "latency_ms": 7.88
     },
     {
       "id": "cancelled/unknown/list",
@@ -1281,7 +1281,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 11.89
+      "latency_ms": 8.46
     },
     {
       "id": "cancelled/unknown/transcript",
@@ -1289,7 +1289,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 11.82
+      "latency_ms": 31.26
     },
     {
       "id": "cancelled/anonymous/history",
@@ -1297,7 +1297,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.6
+      "latency_ms": 4.04
     },
     {
       "id": "cancelled/anonymous/request",
@@ -1305,7 +1305,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 5.15
+      "latency_ms": 4.45
     },
     {
       "id": "cancelled/anonymous/approve",
@@ -1313,7 +1313,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 6.57
+      "latency_ms": 4.59
     },
     {
       "id": "cancelled/anonymous/decline",
@@ -1321,7 +1321,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.89
+      "latency_ms": 4.67
     },
     {
       "id": "cancelled/anonymous/resolve",
@@ -1329,7 +1329,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.8
+      "latency_ms": 2.17
     },
     {
       "id": "cancelled/anonymous/list",
@@ -1337,7 +1337,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 3.98
+      "latency_ms": 5.67
     },
     {
       "id": "cancelled/anonymous/transcript",
@@ -1345,7 +1345,7 @@
       "expected": 401,
       "actual": 401,
       "passed": true,
-      "latency_ms": 4.15
+      "latency_ms": 4.17
     }
   ]
 }

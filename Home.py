@@ -32,7 +32,10 @@ if view == "Support chat":
     if question := st.chat_input("Ask about your IT issue", max_chars=2000):
         desk.chat(state.principal, state.turn_id, question)
         state.turn_id = str(uuid4())
-    for turn in desk.tickets.transcript(state.principal):
+    turns = desk.tickets.transcript(state.principal)
+    if not turns:
+        st.write("Try asking “Is the VPN down?” or “What should I do about an unexpected MFA prompt?”")
+    for turn in turns:
         st.chat_message("user").text(turn["question"])
         reply = turn["answer"]
         if turn["citations"]:

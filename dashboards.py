@@ -98,12 +98,15 @@ def evaluation(desk, principal):
     contracts = json.loads((ARTIFACTS / "contracts.json").read_text(encoding="utf-8"))
     workflow = json.loads((ARTIFACTS / "workflow.json").read_text(encoding="utf-8"))
     quality = json.loads((ARTIFACTS / "answer_quality.json").read_text(encoding="utf-8"))
+    routing = json.loads((ARTIFACTS / "routing.json").read_text(encoding="utf-8"))
     a, b, c = st.columns(3)
     a.metric("Lifecycle checks passed", f"{contracts['passed']}/{contracts['total']}")
     b.metric("Offline workflow checks passed", f"{workflow['passed']}/{workflow['total']}")
     c.metric("Local model reference checks passed", f"{quality['correct']}/{quality['total']}")
     st.caption(f"Source-supported quotes: {quality['supported_cited_answers']}/{quality['cited_answers']}. "
                "An exact quote can still be irrelevant to the question.")
+    st.write(f"Proposed escalation teams: {routing['correct']}/{routing['total']} correct on fictional intakes. "
+             f"{routing['pending']}/{routing['total']} proposals waited for approval.")
     report = json.loads((ARTIFACTS / "retrieval.json").read_text(encoding="utf-8"))
     st.caption(report["fixture"])
     st.dataframe(pd.DataFrame({k: {m: v for m, v in values.items() if m != "cases"}
@@ -113,12 +116,16 @@ def evaluation(desk, principal):
     runs = desk.tickets.tool_runs(principal)
     if runs:
         st.subheader("Recent tool executions")
+        succeeded = sum(run["outcome"] == "ok" for run in runs)
+        st.caption(f"{succeeded}/{len(runs)} registered calls succeeded in this session's recent history.")
         st.dataframe(runs)
     st.subheader("This session's completed turns")
     turns = desk.tickets.transcript(principal)
     if turns:
         st.dataframe([{"Tool": t["tool"], "Provider": t.get("provider", "deterministic"),
-                       "Outcome": t.get("provider_status", "completed"), "Sources": len(t["citations"])}
+                       "Inference": t.get("provider_status", "not invoked"),
+                       "Tool outcome": t.get("tool_status", "not recorded"), "Turn (ms)": t.get("elapsed_ms"),
+                       "Sources": len(t["citations"])}
                       for t in turns])
     else:
         st.info("No completed turns yet.")

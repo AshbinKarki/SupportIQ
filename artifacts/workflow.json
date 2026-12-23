@@ -11,7 +11,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 37.55
+      "ms": 37.18
     },
     {
       "question": "What is its status now?",
@@ -22,7 +22,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 16.37
+      "ms": 20.15
     },
     {
       "question": "Is the vpn operational?",
@@ -33,7 +33,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 19.73
+      "ms": 18.7
     },
     {
       "question": "What is its status now?",
@@ -44,7 +44,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 21.23
+      "ms": 20.39
     },
     {
       "question": "VPN outage reported",
@@ -55,7 +55,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 18.46
+      "ms": 19.47
     },
     {
       "question": "What is its status now?",
@@ -66,7 +66,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 16.62
+      "ms": 18.24
     },
     {
       "question": "Is VPN still down?",
@@ -77,7 +77,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 17.06
+      "ms": 19.61
     },
     {
       "question": "What is its status now?",
@@ -88,7 +88,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 16.85
+      "ms": 19.11
     },
     {
       "question": "email outage?",
@@ -99,7 +99,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 22.8
+      "ms": 20.4
     },
     {
       "question": "What is its status now?",
@@ -110,7 +110,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 18.62
+      "ms": 20.18
     },
     {
       "question": "Current status of email",
@@ -121,7 +121,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 24.74
+      "ms": 18.62
     },
     {
       "question": "What is its status now?",
@@ -132,7 +132,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 19.46
+      "ms": 18.48
     },
     {
       "question": "Is email down now?",
@@ -143,7 +143,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 19.93
+      "ms": 20.41
     },
     {
       "question": "What is its status now?",
@@ -154,7 +154,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 19.33
+      "ms": 17.68
     },
     {
       "question": "Email operational?",
@@ -165,7 +165,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 17.12
+      "ms": 18.8
     },
     {
       "question": "What is its status now?",
@@ -176,7 +176,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 18.45
+      "ms": 17.14
     },
     {
       "question": "Wireless status please",
@@ -187,7 +187,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 20.19
+      "ms": 23.01
     },
     {
       "question": "What is its status now?",
@@ -198,7 +198,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 17.15
+      "ms": 22.43
     },
     {
       "question": "Is wireless operational?",
@@ -209,7 +209,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 19.52
+      "ms": 22.37
     },
     {
       "question": "What is its status now?",
@@ -220,7 +220,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 17.53
+      "ms": 21.42
     },
     {
       "question": "Wireless outage",
@@ -231,7 +231,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 18.59
+      "ms": 29.57
     },
     {
       "question": "What is its status now?",
@@ -242,7 +242,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 20.39
+      "ms": 18.58
     },
     {
       "question": "Wireless down?",
@@ -253,7 +253,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 15.45
+      "ms": 18.24
     },
     {
       "question": "What is its status now?",
@@ -264,7 +264,7 @@
       "actual_tool": "check_service_status",
       "actual_citations": [],
       "passed": true,
-      "ms": 17.72
+      "ms": 18.14
     },
     {
       "question": "My account is locked after repeated sign-in attempts",
@@ -277,7 +277,7 @@
         "account.md@v1"
       ],
       "passed": true,
-      "ms": 24.36
+      "ms": 20.49
     },
     {
       "question": "Outlook mail appears only in webmail",
@@ -290,7 +290,7 @@
         "email.md@v1"
       ],
       "passed": true,
-      "ms": 20.55
+      "ms": 20.79
     },
     {
       "question": "What should an incident escalation record contain?",
@@ -303,7 +303,7 @@
         "escalation.md@v1"
       ],
       "passed": true,
-      "ms": 17.86
+      "ms": 22.1
     },
     {
       "question": "External monitor blank with power light on",
@@ -316,7 +316,7 @@
         "hardware.md@v1"
       ],
       "passed": true,
-      "ms": 20.69
+      "ms": 19.19
     },
     {
       "question": "Low disk space on Linux desktop",
@@ -329,7 +329,7 @@
         "linux.md@v1"
       ],
       "passed": true,
-      "ms": 22.14
+      "ms": 19.31
     },
     {
       "question": "Should I deny unrequested MFA prompts?",
@@ -342,7 +342,7 @@
         "mfa.md@v1"
       ],
       "passed": true,
-      "ms": 22.67
+      "ms": 29.88
     },
     {
       "question": "Wi-Fi disconnects but wired access works",
@@ -355,7 +355,7 @@
         "network.md@v1"
       ],
       "passed": true,
-      "ms": 26.64
+      "ms": 18.78
     },
     {
       "question": "I forgot my password; where is recovery?",
@@ -368,7 +368,7 @@
         "password.md@v1"
       ],
       "passed": true,
-      "ms": 19.25
+      "ms": 18.56
     },
     {
       "question": "Can I attach customer records to a ticket?",
@@ -381,7 +381,7 @@
         "policy.md@v1"
       ],
       "passed": true,
-      "ms": 19.05
+      "ms": 20.58
     },
     {
       "question": "New application missing from the software catalog",
@@ -394,7 +394,7 @@
         "software.md@v1"
       ],
       "passed": true,
-      "ms": 18.67
+      "ms": 21.68
     },
     {
       "question": "VPN client error when connecting",
@@ -407,7 +407,7 @@
         "vpn.md@v1"
       ],
       "passed": true,
-      "ms": 20.9
+      "ms": 17.99
     },
     {
       "question": "Windows update fails with a KB number",
@@ -420,7 +420,7 @@
         "windows.md@v1"
       ],
       "passed": true,
-      "ms": 19.91
+      "ms": 20.84
     }
   ],
   "passed": 36,
