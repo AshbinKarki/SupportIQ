@@ -1,6 +1,8 @@
 # SupportIQ handoff
 
-**Current stage: Phase 10, local publication preparation verified.** The demo is runnable offline. Hosted publication is not authorized or verified. The [acceptance scorecard](ACCEPTANCE_CRITERIA.md) distinguishes verified local targets from misses and unmeasured outcomes. The checkpoints below are chronological, not a list of still-open tasks.
+**Current stage: public demo released and verified.** The [hosted app](https://supportab.streamlit.app/) runs from the [public repository](https://github.com/AshbinKarki/SupportIQ). The [acceptance scorecard](ACCEPTANCE_CRITERIA.md) distinguishes verified targets from misses and unmeasured outcomes. The checkpoints below are chronological, not a list of still-open tasks.
+
+**December 23, 2026 — public verification:** Deployed the main branch on Streamlit Community Cloud using Python 3.13 and no secrets. An anonymous browser received a cited MFA answer. A fictional ticket moved from open to pending approval, then to escalated and resolved; an independent anonymous browser saw no tickets. [Hosted CI](https://github.com/AshbinKarki/SupportIQ/actions/runs/51212004630) passed. The public UI uses local SQLite on the free worker, not durable hosted PostgreSQL.
 
 Phase 0: initialized an empty local Git repository, copied the supplied specification unchanged, and created planning, security and acceptance documents. Git, Docker and Ollama executables were detected; daemon availability was not verified. Configured a project-only Python 3.13.5 virtual environment. No application tests or benchmarks yet. Next: verify dependency metadata and build synthetic knowledge ingestion.
 

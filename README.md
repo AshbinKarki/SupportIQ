@@ -2,7 +2,7 @@
 
 SupportIQ helps a requester find a cited IT procedure, check a simulated outage, or open a ticket without losing the conversation. It addresses a common service-desk problem: advice, incident history and approval decisions often live in different places. Here they share one workflow, but an answer from a model cannot approve or assign a ticket.
 
-**Demo:** runs locally without an inference account. No public instance has been deployed. See the [deployment guide](docs/DEPLOYMENT.md) for the free-tier configuration and its limits.
+**[Try the public SupportIQ demo](https://supportab.streamlit.app/)** or run it locally without an inference account. Ask “What should I do about unexpected MFA prompts?” to see a cited answer. Use fictional tickets only: the hosted demo uses temporary storage. See the [deployment guide](docs/DEPLOYMENT.md) for its configuration and limits.
 
 ![Support chat displaying a response and its runbook citation](docs/images/support-chat.png)
 

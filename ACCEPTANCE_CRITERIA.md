@@ -17,6 +17,6 @@ The twelve rows below follow the twelve engineering targets in [the specificatio
 | ≥10 validated tools | Met | [12 registered tools](tool_registry.py), exercised through the API. |
 | ≥2 configurable LLM providers | Met for configuration | Ollama exercised locally, Groq exercised with mock HTTP transport only. No hosted key required for default operation. |
 | Reproducible local deployment | Met | [Compose verifier](evaluation/compose_smoke.py): clean database volume, Linux regression suite, service startup, ticket lifecycle and [40 checked HTTP lookups](artifacts/load.json). |
-| Functional free-tier public demo | Not deployed | No public URL or hosted verification. [Deployment instructions](docs/DEPLOYMENT.md) are prepared; publication requires explicit authorization. |
+| Functional free-tier public demo | Met | [Public app](https://supportab.streamlit.app/): fresh anonymous browser verified a cited MFA answer and ticket creation, requester approval and resolution. A second browser session had an empty ticket list. |
 
-**Stage:** Phase 10 (publication preparation) has local deliverables. Eight targets are demonstrated within the stated local test conditions, two missed, one has only a proxy measurement and one is pending authorization. This is an acceptance count, not a percentage of engineering hours. See [verification commands](TESTING.md) and the [handoff](PROGRESS.md).
+**Stage:** Public demo released. Nine targets are demonstrated under the stated conditions, two missed, and one has only a proxy measurement. This is an acceptance count, not a percentage of engineering hours. See [verification commands](TESTING.md) and the [handoff](PROGRESS.md).

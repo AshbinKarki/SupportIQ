@@ -1,6 +1,6 @@
 ﻿# Free demonstration deployment
 
-**State:** local verification only. No repository publication, hosted project creation, live credentials or paid billing is needed for local use. A public demo requires the owner's separate authorization.
+**Public demo:** [supportab.streamlit.app](https://supportab.streamlit.app/) serves [AshbinKarki/SupportIQ](https://github.com/AshbinKarki/SupportIQ) on Streamlit Community Cloud from the main branch, using Python 3.13. No hosted model, external database or billing was enabled.
 
 ## Streamlit Community Cloud
 
