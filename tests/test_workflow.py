@@ -15,3 +15,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("Simulated vpn service status: degraded", follow_up["answer"])
         ambiguous = graph.invoke({"question": "What is the status?"})
         self.assertEqual(ambiguous["tool"], "none")
+
+    def test_clarification_is_limited_to_service_replies(self):
+        graph = build_workflow(lambda _: [])
+        def reply(question, pending=True):
+            return graph.invoke({"question": question, "awaiting_service": pending})
+
+        self.assertIn("degraded", reply("The VPN service, please.")["answer"])
+        self.assertEqual(reply("VPN or email")["tool"], "none")
+        self.assertEqual(reply("Help me reinstall VPN")["tool"], "search_knowledge_base")
+        self.assertEqual(reply("email", pending=False)["tool"], "search_knowledge_base")

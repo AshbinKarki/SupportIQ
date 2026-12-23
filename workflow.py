@@ -12,6 +12,7 @@ SERVICES = {"vpn": "degraded", "email": "operational", "wireless": "operational"
 class Turn(TypedDict, total=False):
     question: str
     previous_topic: str
+    awaiting_service: bool
     route: str
     topic: str
     answer: str
@@ -34,6 +35,8 @@ def build_workflow(lookup):
         if not named and words <= follow_up_words:
             topic = state.get("previous_topic", "")
         diagnostic = bool(words & {"status", "outage", "down", "operational"}) and "ticket" not in words
+        if state.get("awaiting_service") and named and words <= SERVICES.keys() | {"the", "service", "please", "and", "or"}:
+            diagnostic = True
         return {"topic": topic, "route": "diagnose" if diagnostic else "retrieve"}
 
     def diagnose(state):

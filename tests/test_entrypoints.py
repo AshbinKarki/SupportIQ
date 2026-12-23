@@ -76,6 +76,21 @@ class EntryPoints(unittest.TestCase):
             data["question"] = "Different input"
             self.assertEqual(client.post(path, headers=auth, json=data).status_code, 400)
 
+    def test_service_clarification_survives_restart(self):
+        path = "/conversation/turns"
+        with TestClient(app) as client:
+            auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            ask = client.post(path, headers=auth, json={"request_id": "1", "question": "Is it down?"})
+            self.assertEqual(ask.json()["tool"], "none")
+        with TestClient(app) as client:
+            data = {"request_id": "2", "question": "VPN"}
+            result = client.post(path, headers=auth, json=data).json()
+            self.assertEqual(result["tool"], "check_service_status")
+            self.assertIn("degraded", result["answer"])
+            self.assertEqual(client.post(path, headers=auth, json=data).json(), result)
+            other = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}
+            self.assertEqual(client.post(path, headers=other, json=data).json()["tool"], "search_knowledge_base")
+
     def test_escalation_decision(self):
         with TestClient(app) as client:
             auth = {"Authorization": "Bearer " + client.post("/sessions").json()["token"]}

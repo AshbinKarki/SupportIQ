@@ -223,8 +223,10 @@ class TicketStore:
                 return existing.result
             previous_id = latest.id if latest else None
             topic = latest.result["topic"] if latest else ""
+            awaiting_service = bool(latest and latest.result.get("route") == "diagnose"
+                                    and latest.result.get("tool") == "none")
         # Never hold a ticket database writer lock while a model or retriever runs.
-        result = run({"question": question, "previous_topic": topic})
+        result = run({"question": question, "previous_topic": topic, "awaiting_service": awaiting_service})
         with Session(self.engine) as db, db.begin():
             owner = self._locked_owner(db, token)
             existing, latest = read_state(db, owner)

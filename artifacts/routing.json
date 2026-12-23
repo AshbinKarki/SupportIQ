@@ -1,0 +1,80 @@
+{
+  "fixture": "12 fictional subjects; balanced across the two supported teams. Not employee incidents.",
+  "correct": 9,
+  "pending": 12,
+  "total": 12,
+  "cases": [
+    {
+      "subject": "VPN disconnects during remote work",
+      "expected_team": "Network support",
+      "actual_team": "Network support",
+      "pending_approval": true
+    },
+    {
+      "subject": "The wireless connection drops in the meeting room",
+      "expected_team": "Network support",
+      "actual_team": "Network support",
+      "pending_approval": true
+    },
+    {
+      "subject": "My wired network connection stopped",
+      "expected_team": "Network support",
+      "actual_team": "Network support",
+      "pending_approval": true
+    },
+    {
+      "subject": "Our Wi-Fi keeps dropping on every laptop",
+      "expected_team": "Network support",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Remote access tunnel has stopped connecting",
+      "expected_team": "Network support",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "No internet on this floor",
+      "expected_team": "Network support",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Password recovery email is missing",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Monitor flickers on startup",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Outlook will not open",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Software catalog approval is pending",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Windows reports an update error",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    },
+    {
+      "subject": "Authenticator app asks for a code",
+      "expected_team": "Service desk",
+      "actual_team": "Service desk",
+      "pending_approval": true
+    }
+  ]
+}
