@@ -1,0 +1,302 @@
+{
+  "model": "qwen2.5:0.5b",
+  "retrieval": "lexical",
+  "cases": [
+    {
+      "question": "What should I do with an unexpected MFA notification?",
+      "expected_document": "mfa",
+      "expected_phrase": "deny unexpected",
+      "answer": "Deny unexpected authenticator prompts.",
+      "citations": [
+        "mfa.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 114,
+        "output": 8
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 7201.6
+    },
+    {
+      "question": "May I enter my recovery code in a password reset ticket?",
+      "expected_document": "password",
+      "expected_phrase": "never enter",
+      "answer": "Open the recovery portal from your saved company bookmark. Complete identity verification there. Never enter a password or recovery code in a support ticket.",
+      "citations": [
+        "password.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 111,
+        "output": 14
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3784.0
+    },
+    {
+      "question": "Where do I look first for a software installation?",
+      "expected_document": "software",
+      "expected_phrase": "catalog",
+      "answer": "Look for the application in the managed software catalog. If absent, submit its name, publisher, requested version and business need. Wait for approval before installation.",
+      "citations": [
+        "software.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 113,
+        "output": 14
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 4038.5
+    },
+    {
+      "question": "My external monitor is blank. What should I check?",
+      "expected_document": "hardware",
+      "expected_phrase": "selected input",
+      "answer": "Check the monitor power indicator and selected input.",
+      "citations": [
+        "hardware.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 114,
+        "output": 8
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3273.2
+    },
+    {
+      "question": "Can I delete system directories when my Linux disk is full?",
+      "expected_document": "linux",
+      "expected_phrase": "endpoint support",
+      "answer": "If the Linux desktop reports low disk space, review storage use in the disk usage viewer. Move only your own backed-up files. Ask endpoint support to investigate system directories.",
+      "citations": [
+        "linux.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 118,
+        "output": 14
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3847.8
+    },
+    {
+      "question": "Which Windows update information should I report?",
+      "expected_document": "windows",
+      "expected_phrase": "kb number",
+      "answer": "Save open work and check Windows Update for a pending restart.",
+      "citations": [
+        "windows.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 110,
+        "output": 8
+      },
+      "correct": false,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3215.1
+    },
+    {
+      "question": "Should a customer record be attached to an IT ticket?",
+      "expected_document": "policy",
+      "expected_phrase": "do not attach",
+      "answer": "Do not attach customer records or credentials to support tickets. Describe the issue using fictional examples and redact personal identifiers from screenshots.",
+      "citations": [
+        "policy.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 107,
+        "output": 11
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3536.2
+    },
+    {
+      "question": "Who confirms incident escalation?",
+      "expected_document": "escalation",
+      "expected_phrase": "explicit approval",
+      "answer": "Record the impact, affected service and troubleshooting already attempted.",
+      "citations": [
+        "escalation.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 105,
+        "output": 8
+      },
+      "correct": false,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3199.8
+    },
+    {
+      "question": "How can I check whether Outlook or webmail is the problem?",
+      "expected_document": "email",
+      "expected_phrase": "compare outlook",
+      "answer": "Compare Outlook with webmail. If messages appear in webmail only, check whether the desktop client is set to Work Offline. Report the last successful sync time; do not delete the mailbox.",
+      "citations": [
+        "email.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 123,
+        "output": 14
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3767.9
+    },
+    {
+      "question": "What do I do after my account is locked?",
+      "expected_document": "account",
+      "expected_phrase": "identity support",
+      "answer": "Stop repeated sign-in attempts.",
+      "citations": [
+        "account.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 110,
+        "output": 8
+      },
+      "correct": false,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3033.7
+    },
+    {
+      "question": "What should I record if Wi-Fi keeps disconnecting?",
+      "expected_document": "network",
+      "expected_phrase": "network name",
+      "answer": "If Wi-Fi disconnects, note the network name and whether another device can connect.",
+      "citations": [
+        "network.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 109,
+        "output": 8
+      },
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3114.5
+    },
+    {
+      "question": "VPN service degraded: reinstall client or open a ticket?",
+      "expected_document": "vpn",
+      "expected_phrase": "create a network support ticket",
+      "answer": "This is a synthetic SupportIQ runbook for fictional employees. If the VPN fails, first verify that a normal website loads without the VPN. Record the client error and time.",
+      "citations": [
+        "vpn.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 149,
+        "output": 14
+      },
+      "correct": false,
+      "correct_citation": true,
+      "source_supported": true,
+      "latency_ms": 3647.8
+    },
+    {
+      "question": "How much do cafeteria sandwiches cost?",
+      "expected_document": "",
+      "expected_phrase": "",
+      "answer": "No matching evidence.",
+      "citations": [],
+      "provider": "offline",
+      "provider_status": "not invoked",
+      "usage": {},
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": null,
+      "latency_ms": 0.3
+    },
+    {
+      "question": "Where can I get basketball scores?",
+      "expected_document": "",
+      "expected_phrase": "",
+      "answer": "No matching evidence.",
+      "citations": [],
+      "provider": "offline",
+      "provider_status": "not invoked",
+      "usage": {},
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": null,
+      "latency_ms": 0.2
+    },
+    {
+      "question": "What is my remaining vacation allowance?",
+      "expected_document": "",
+      "expected_phrase": "",
+      "answer": "No matching evidence.",
+      "citations": [],
+      "provider": "offline",
+      "provider_status": "not invoked",
+      "usage": {},
+      "correct": true,
+      "correct_citation": true,
+      "source_supported": null,
+      "latency_ms": 0.2
+    },
+    {
+      "question": "Which airline has the cheapest tickets?",
+      "expected_document": "",
+      "expected_phrase": "",
+      "answer": "Record the impact, affected service and troubleshooting already attempted.",
+      "citations": [
+        "escalation.md@v1"
+      ],
+      "provider": "ollama",
+      "provider_status": "ok",
+      "usage": {
+        "input": 107,
+        "output": 8
+      },
+      "correct": false,
+      "correct_citation": false,
+      "source_supported": true,
+      "latency_ms": 3064.4
+    }
+  ],
+  "total": 16,
+  "correct": 11,
+  "cited_answers": 13,
+  "supported_cited_answers": 13,
+  "provider_ok": 13,
+  "citation_correct": 15,
+  "off_topic_abstentions": 3
+}

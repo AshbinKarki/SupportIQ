@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from knowledge import preview_upload
+
 ARTIFACTS = Path(__file__).resolve().parent / "artifacts"
 
 
@@ -25,6 +27,14 @@ def knowledge_base(desk):
         selection = st.selectbox("Browse a runbook", catalog, format_func=lambda d: d["title"])
         st.text(selection["body"])
         st.caption(f"{selection['document']}@v{selection['version']} · SHA-256: {selection['digest']}")
+    with st.expander("Preview a local draft"):
+        st.caption("Text only, up to 128 KiB. Drafts are not saved or added to searchable evidence.")
+        draft = st.file_uploader("Draft runbook", type=["txt", "md", "html"], max_upload_size=1)
+        if draft is not None:
+            try:
+                st.text(preview_upload(draft.name, draft.read(128 * 1024 + 1)))
+            except ValueError as exc:
+                st.error(str(exc))
     scope = st.checkbox("Restrict lookup to the selected runbook") if catalog else False
     query = st.text_input("Test retrieval", max_chars=2000)
     if query.strip():
@@ -85,6 +95,15 @@ def model_performance():
 
 def evaluation(desk, principal):
     st.title("Evaluation and observability")
+    contracts = json.loads((ARTIFACTS / "contracts.json").read_text(encoding="utf-8"))
+    workflow = json.loads((ARTIFACTS / "workflow.json").read_text(encoding="utf-8"))
+    quality = json.loads((ARTIFACTS / "answer_quality.json").read_text(encoding="utf-8"))
+    a, b, c = st.columns(3)
+    a.metric("Lifecycle checks passed", f"{contracts['passed']}/{contracts['total']}")
+    b.metric("Offline workflow checks passed", f"{workflow['passed']}/{workflow['total']}")
+    c.metric("Local model reference checks passed", f"{quality['correct']}/{quality['total']}")
+    st.caption(f"Source-supported quotes: {quality['supported_cited_answers']}/{quality['cited_answers']}. "
+               "An exact quote can still be irrelevant to the question.")
     report = json.loads((ARTIFACTS / "retrieval.json").read_text(encoding="utf-8"))
     st.caption(report["fixture"])
     st.dataframe(pd.DataFrame({k: {m: v for m, v in values.items() if m != "cases"}

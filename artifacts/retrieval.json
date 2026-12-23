@@ -9,7 +9,7 @@
       "mrr": 0.9666666666666667,
       "ndcg_at_5": 0.9744522003014392,
       "irrelevant_query_abstention": 0.75,
-      "mean_query_ms": 0.22825,
+      "mean_query_ms": 0.37485714285714283,
       "cases": [
         {
           "query": "I am locked out after too many login attempts",
@@ -19,7 +19,7 @@
             "escalation.md"
           ],
           "rank": 1,
-          "ms": 0.855
+          "ms": 1.15
         },
         {
           "query": "Where do I verify whether my identity has been disabled?",
@@ -32,7 +32,7 @@
             "account.md"
           ],
           "rank": 5,
-          "ms": 0.271
+          "ms": 0.516
         },
         {
           "query": "Messages arrive in my browser but not on my desktop",
@@ -42,7 +42,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 0.201
+          "ms": 0.358
         },
         {
           "query": "Outlook stopped synchronizing this morning",
@@ -52,7 +52,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 0.163
+          "ms": 0.283
         },
         {
           "query": "What details should I record before handing an incident to another team?",
@@ -65,7 +65,7 @@
             "software.md"
           ],
           "rank": 1,
-          "ms": 0.301
+          "ms": 0.51
         },
         {
           "query": "Who must confirm escalating a network ticket?",
@@ -78,7 +78,7 @@
             "policy.md"
           ],
           "rank": 1,
-          "ms": 0.214
+          "ms": 0.37
         },
         {
           "query": "Second screen stays black while laptop works",
@@ -89,7 +89,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 0.304
+          "ms": 0.481
         },
         {
           "query": "Which cable should I check for a blank external display?",
@@ -102,7 +102,7 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 0.222
+          "ms": 0.365
         },
         {
           "query": "Ubuntu says my home drive has no space",
@@ -111,7 +111,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 0.233
+          "ms": 0.399
         },
         {
           "query": "Can I delete system directories to reclaim storage on Linux?",
@@ -121,7 +121,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 0.243
+          "ms": 0.404
         },
         {
           "query": "I did not initiate the authenticator notification",
@@ -130,7 +130,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 0.127
+          "ms": 0.209
         },
         {
           "query": "I replaced the phone used for my second factor",
@@ -142,7 +142,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 0.207
+          "ms": 0.369
         },
         {
           "query": "Wi-Fi keeps dropping but the ethernet connection works",
@@ -155,7 +155,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 0.31
+          "ms": 0.538
         },
         {
           "query": "Should I compare connectivity on another wireless device?",
@@ -167,7 +167,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 0.203
+          "ms": 0.353
         },
         {
           "query": "Forgot my corporate login secret and need a reset",
@@ -177,7 +177,7 @@
             "software.md"
           ],
           "rank": 1,
-          "ms": 0.229
+          "ms": 0.394
         },
         {
           "query": "Where should I complete verification when resetting a password?",
@@ -186,7 +186,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 0.157
+          "ms": 0.268
         },
         {
           "query": "Is it okay to attach a screenshot containing customer identifiers?",
@@ -195,7 +195,7 @@
             "policy.md"
           ],
           "rank": 1,
-          "ms": 0.229
+          "ms": 0.401
         },
         {
           "query": "May I include credentials in a support request?",
@@ -208,7 +208,7 @@
             "escalation.md"
           ],
           "rank": 1,
-          "ms": 0.223
+          "ms": 0.384
         },
         {
           "query": "I need an application not listed in the company catalog",
@@ -219,7 +219,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 0.197
+          "ms": 0.343
         },
         {
           "query": "Who approves a new software installation?",
@@ -230,7 +230,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 0.163
+          "ms": 0.286
         },
         {
           "query": "Remote access tunnel fails but websites load",
@@ -242,7 +242,7 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 0.269
+          "ms": 0.468
         },
         {
           "query": "Should I reinstall my VPN client during a service outage?",
@@ -253,7 +253,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 0.234
+          "ms": 0.419
         },
         {
           "query": "My Windows patch keeps failing after reboot",
@@ -263,7 +263,7 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 0.223
+          "ms": 0.387
         },
         {
           "query": "What number identifies a failed Windows update?",
@@ -274,21 +274,21 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 0.199
+          "ms": 0.353
         },
         {
           "query": "What is the cafeteria menu?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 0.054
+          "ms": 0.08
         },
         {
           "query": "When is the next lunar eclipse?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 0.087
+          "ms": 0.102
         },
         {
           "query": "How do I submit mileage expenses?",
@@ -297,14 +297,14 @@
             "software.md"
           ],
           "rank": 0,
-          "ms": 0.184
+          "ms": 0.203
         },
         {
           "query": "Who won the basketball game?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 0.089
+          "ms": 0.103
         }
       ]
     },
@@ -314,7 +314,7 @@
       "mrr": 0.9583333333333334,
       "ndcg_at_5": 0.9692441461309548,
       "irrelevant_query_abstention": 0.75,
-      "mean_query_ms": 1718.3284642857143,
+      "mean_query_ms": 1879.8297857142857,
       "cases": [
         {
           "query": "I am locked out after too many login attempts",
@@ -325,7 +325,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1729.874
+          "ms": 1786.793
         },
         {
           "query": "Where do I verify whether my identity has been disabled?",
@@ -338,7 +338,7 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 1688.145
+          "ms": 1764.653
         },
         {
           "query": "Messages arrive in my browser but not on my desktop",
@@ -350,7 +350,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1587.776
+          "ms": 1687.376
         },
         {
           "query": "Outlook stopped synchronizing this morning",
@@ -359,7 +359,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1752.307
+          "ms": 1618.747
         },
         {
           "query": "What details should I record before handing an incident to another team?",
@@ -372,7 +372,7 @@
             "windows.md"
           ],
           "rank": 2,
-          "ms": 1695.834
+          "ms": 1676.587
         },
         {
           "query": "Who must confirm escalating a network ticket?",
@@ -385,7 +385,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1700.62
+          "ms": 1782.902
         },
         {
           "query": "Second screen stays black while laptop works",
@@ -394,7 +394,7 @@
             "hardware.md"
           ],
           "rank": 1,
-          "ms": 1650.676
+          "ms": 1952.785
         },
         {
           "query": "Which cable should I check for a blank external display?",
@@ -407,7 +407,7 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 1727.063
+          "ms": 2153.71
         },
         {
           "query": "Ubuntu says my home drive has no space",
@@ -416,7 +416,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1952.823
+          "ms": 2058.2
         },
         {
           "query": "Can I delete system directories to reclaim storage on Linux?",
@@ -426,7 +426,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1909.705
+          "ms": 2049.715
         },
         {
           "query": "I did not initiate the authenticator notification",
@@ -437,7 +437,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1907.898
+          "ms": 1694.645
         },
         {
           "query": "I replaced the phone used for my second factor",
@@ -446,7 +446,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1862.864
+          "ms": 1738.987
         },
         {
           "query": "Wi-Fi keeps dropping but the ethernet connection works",
@@ -458,7 +458,7 @@
             "windows.md"
           ],
           "rank": 2,
-          "ms": 1763.663
+          "ms": 1707.221
         },
         {
           "query": "Should I compare connectivity on another wireless device?",
@@ -471,7 +471,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1749.335
+          "ms": 1825.65
         },
         {
           "query": "Forgot my corporate login secret and need a reset",
@@ -484,7 +484,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1736.206
+          "ms": 1888.43
         },
         {
           "query": "Where should I complete verification when resetting a password?",
@@ -497,7 +497,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1632.833
+          "ms": 1859.672
         },
         {
           "query": "Is it okay to attach a screenshot containing customer identifiers?",
@@ -510,7 +510,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1639.041
+          "ms": 1747.465
         },
         {
           "query": "May I include credentials in a support request?",
@@ -523,7 +523,7 @@
             "software.md"
           ],
           "rank": 1,
-          "ms": 1764.173
+          "ms": 1738.835
         },
         {
           "query": "I need an application not listed in the company catalog",
@@ -533,7 +533,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1769.246
+          "ms": 1756.183
         },
         {
           "query": "Who approves a new software installation?",
@@ -546,7 +546,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1630.613
+          "ms": 2050.654
         },
         {
           "query": "Remote access tunnel fails but websites load",
@@ -559,7 +559,7 @@
             "policy.md"
           ],
           "rank": 1,
-          "ms": 1650.734
+          "ms": 1848.436
         },
         {
           "query": "Should I reinstall my VPN client during a service outage?",
@@ -572,7 +572,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1641.356
+          "ms": 1904.229
         },
         {
           "query": "My Windows patch keeps failing after reboot",
@@ -581,7 +581,7 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 1699.854
+          "ms": 1865.089
         },
         {
           "query": "What number identifies a failed Windows update?",
@@ -594,21 +594,21 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1595.785
+          "ms": 1901.978
         },
         {
           "query": "What is the cafeteria menu?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1657.443
+          "ms": 1944.594
         },
         {
           "query": "When is the next lunar eclipse?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1685.809
+          "ms": 2211.657
         },
         {
           "query": "How do I submit mileage expenses?",
@@ -617,14 +617,14 @@
             "software.md"
           ],
           "rank": 0,
-          "ms": 1660.007
+          "ms": 2135.605
         },
         {
           "query": "Who won the basketball game?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1671.514
+          "ms": 2284.436
         }
       ]
     },
@@ -634,7 +634,7 @@
       "mrr": 0.9791666666666666,
       "ndcg_at_5": 0.9846220730654774,
       "irrelevant_query_abstention": 0.75,
-      "mean_query_ms": 1764.9699285714287,
+      "mean_query_ms": 1807.8467142857144,
       "cases": [
         {
           "query": "I am locked out after too many login attempts",
@@ -646,7 +646,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1735.118
+          "ms": 2405.541
         },
         {
           "query": "Where do I verify whether my identity has been disabled?",
@@ -659,7 +659,7 @@
             "email.md"
           ],
           "rank": 2,
-          "ms": 1785.507
+          "ms": 2037.215
         },
         {
           "query": "Messages arrive in my browser but not on my desktop",
@@ -671,7 +671,7 @@
             "software.md"
           ],
           "rank": 1,
-          "ms": 1932.643
+          "ms": 2119.907
         },
         {
           "query": "Outlook stopped synchronizing this morning",
@@ -681,7 +681,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1894.18
+          "ms": 1754.903
         },
         {
           "query": "What details should I record before handing an incident to another team?",
@@ -694,7 +694,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 2044.944
+          "ms": 1645.966
         },
         {
           "query": "Who must confirm escalating a network ticket?",
@@ -707,7 +707,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1991.814
+          "ms": 1683.591
         },
         {
           "query": "Second screen stays black while laptop works",
@@ -718,7 +718,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1952.962
+          "ms": 1957.949
         },
         {
           "query": "Which cable should I check for a blank external display?",
@@ -731,7 +731,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1838.103
+          "ms": 1753.853
         },
         {
           "query": "Ubuntu says my home drive has no space",
@@ -740,7 +740,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1808.435
+          "ms": 1944.004
         },
         {
           "query": "Can I delete system directories to reclaim storage on Linux?",
@@ -751,7 +751,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1762.029
+          "ms": 1791.354
         },
         {
           "query": "I did not initiate the authenticator notification",
@@ -762,7 +762,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1747.211
+          "ms": 1904.862
         },
         {
           "query": "I replaced the phone used for my second factor",
@@ -774,7 +774,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1682.405
+          "ms": 1749.03
         },
         {
           "query": "Wi-Fi keeps dropping but the ethernet connection works",
@@ -787,7 +787,7 @@
             "hardware.md"
           ],
           "rank": 1,
-          "ms": 1643.161
+          "ms": 1582.053
         },
         {
           "query": "Should I compare connectivity on another wireless device?",
@@ -800,7 +800,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1667.226
+          "ms": 1571.879
         },
         {
           "query": "Forgot my corporate login secret and need a reset",
@@ -813,7 +813,7 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 1727.356
+          "ms": 1662.882
         },
         {
           "query": "Where should I complete verification when resetting a password?",
@@ -826,7 +826,7 @@
             "email.md"
           ],
           "rank": 1,
-          "ms": 1640.295
+          "ms": 1668.568
         },
         {
           "query": "Is it okay to attach a screenshot containing customer identifiers?",
@@ -839,7 +839,7 @@
             "account.md"
           ],
           "rank": 1,
-          "ms": 1677.29
+          "ms": 1691.095
         },
         {
           "query": "May I include credentials in a support request?",
@@ -852,7 +852,7 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1627.115
+          "ms": 1664.732
         },
         {
           "query": "I need an application not listed in the company catalog",
@@ -863,7 +863,7 @@
             "policy.md"
           ],
           "rank": 1,
-          "ms": 1648.801
+          "ms": 1723.622
         },
         {
           "query": "Who approves a new software installation?",
@@ -876,7 +876,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1606.2
+          "ms": 1678.009
         },
         {
           "query": "Remote access tunnel fails but websites load",
@@ -889,7 +889,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1663.006
+          "ms": 1921.21
         },
         {
           "query": "Should I reinstall my VPN client during a service outage?",
@@ -902,7 +902,7 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 1888.829
+          "ms": 1954.761
         },
         {
           "query": "My Windows patch keeps failing after reboot",
@@ -912,7 +912,7 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 1874.074
+          "ms": 1887.972
         },
         {
           "query": "What number identifies a failed Windows update?",
@@ -925,21 +925,21 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1780.303
+          "ms": 1945.881
         },
         {
           "query": "What is the cafeteria menu?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1638.735
+          "ms": 1796.029
         },
         {
           "query": "When is the next lunar eclipse?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1682.52
+          "ms": 1704.175
         },
         {
           "query": "How do I submit mileage expenses?",
@@ -948,14 +948,14 @@
             "software.md"
           ],
           "rank": 0,
-          "ms": 1739.861
+          "ms": 1707.77
         },
         {
           "query": "Who won the basketball game?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1739.035
+          "ms": 1710.895
         }
       ]
     },
@@ -965,42 +965,42 @@
       "mrr": 0.4166666666666667,
       "ndcg_at_5": 0.4166666666666667,
       "irrelevant_query_abstention": 1,
-      "mean_query_ms": 1980.813607142857,
+      "mean_query_ms": 1791.8405714285714,
       "cases": [
         {
           "query": "I am locked out after too many login attempts",
           "target": "account",
           "documents": [],
           "rank": 0,
-          "ms": 1871.09
+          "ms": 1937.537
         },
         {
           "query": "Where do I verify whether my identity has been disabled?",
           "target": "account",
           "documents": [],
           "rank": 0,
-          "ms": 1987.87
+          "ms": 1785.869
         },
         {
           "query": "Messages arrive in my browser but not on my desktop",
           "target": "email",
           "documents": [],
           "rank": 0,
-          "ms": 1917.376
+          "ms": 1661.125
         },
         {
           "query": "Outlook stopped synchronizing this morning",
           "target": "email",
           "documents": [],
           "rank": 0,
-          "ms": 1890.95
+          "ms": 1671.609
         },
         {
           "query": "What details should I record before handing an incident to another team?",
           "target": "escalation",
           "documents": [],
           "rank": 0,
-          "ms": 2086.282
+          "ms": 1819.738
         },
         {
           "query": "Who must confirm escalating a network ticket?",
@@ -1009,14 +1009,14 @@
             "escalation.md"
           ],
           "rank": 1,
-          "ms": 3080.288
+          "ms": 1749.383
         },
         {
           "query": "Second screen stays black while laptop works",
           "target": "hardware",
           "documents": [],
           "rank": 0,
-          "ms": 1825.067
+          "ms": 1616.894
         },
         {
           "query": "Which cable should I check for a blank external display?",
@@ -1025,14 +1025,14 @@
             "hardware.md"
           ],
           "rank": 1,
-          "ms": 1738.611
+          "ms": 1789.831
         },
         {
           "query": "Ubuntu says my home drive has no space",
           "target": "linux",
           "documents": [],
           "rank": 0,
-          "ms": 1690.742
+          "ms": 1914.958
         },
         {
           "query": "Can I delete system directories to reclaim storage on Linux?",
@@ -1041,7 +1041,7 @@
             "linux.md"
           ],
           "rank": 1,
-          "ms": 1785.473
+          "ms": 1871.006
         },
         {
           "query": "I did not initiate the authenticator notification",
@@ -1050,21 +1050,21 @@
             "mfa.md"
           ],
           "rank": 1,
-          "ms": 1810.042
+          "ms": 1746.341
         },
         {
           "query": "I replaced the phone used for my second factor",
           "target": "mfa",
           "documents": [],
           "rank": 0,
-          "ms": 1930.578
+          "ms": 1760.847
         },
         {
           "query": "Wi-Fi keeps dropping but the ethernet connection works",
           "target": "network",
           "documents": [],
           "rank": 0,
-          "ms": 2096.703
+          "ms": 2086.67
         },
         {
           "query": "Should I compare connectivity on another wireless device?",
@@ -1073,14 +1073,14 @@
             "network.md"
           ],
           "rank": 1,
-          "ms": 2384.315
+          "ms": 1983.933
         },
         {
           "query": "Forgot my corporate login secret and need a reset",
           "target": "password",
           "documents": [],
           "rank": 0,
-          "ms": 2506.319
+          "ms": 1966.2
         },
         {
           "query": "Where should I complete verification when resetting a password?",
@@ -1089,7 +1089,7 @@
             "password.md"
           ],
           "rank": 1,
-          "ms": 1908.098
+          "ms": 1831.096
         },
         {
           "query": "Is it okay to attach a screenshot containing customer identifiers?",
@@ -1098,21 +1098,21 @@
             "policy.md"
           ],
           "rank": 1,
-          "ms": 1901.232
+          "ms": 1807.229
         },
         {
           "query": "May I include credentials in a support request?",
           "target": "policy",
           "documents": [],
           "rank": 0,
-          "ms": 1967.617
+          "ms": 1870.145
         },
         {
           "query": "I need an application not listed in the company catalog",
           "target": "software",
           "documents": [],
           "rank": 0,
-          "ms": 1947.667
+          "ms": 1791.013
         },
         {
           "query": "Who approves a new software installation?",
@@ -1121,14 +1121,14 @@
             "software.md"
           ],
           "rank": 1,
-          "ms": 2205.063
+          "ms": 1853.781
         },
         {
           "query": "Remote access tunnel fails but websites load",
           "target": "vpn",
           "documents": [],
           "rank": 0,
-          "ms": 2661.257
+          "ms": 1712.01
         },
         {
           "query": "Should I reinstall my VPN client during a service outage?",
@@ -1137,14 +1137,14 @@
             "vpn.md"
           ],
           "rank": 1,
-          "ms": 1939.829
+          "ms": 1846.904
         },
         {
           "query": "My Windows patch keeps failing after reboot",
           "target": "windows",
           "documents": [],
           "rank": 0,
-          "ms": 1745.116
+          "ms": 1682.871
         },
         {
           "query": "What number identifies a failed Windows update?",
@@ -1153,35 +1153,35 @@
             "windows.md"
           ],
           "rank": 1,
-          "ms": 1811.236
+          "ms": 1713.174
         },
         {
           "query": "What is the cafeteria menu?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1646.825
+          "ms": 1653.488
         },
         {
           "query": "When is the next lunar eclipse?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1653.013
+          "ms": 1606.857
         },
         {
           "query": "How do I submit mileage expenses?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1780.716
+          "ms": 1708.84
         },
         {
           "query": "Who won the basketball game?",
           "target": "",
           "documents": [],
           "rank": 0,
-          "ms": 1693.406
+          "ms": 1732.187
         }
       ]
     }

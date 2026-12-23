@@ -27,12 +27,12 @@ services:
   ui:
     <<: *runtime
     ports:
-      - "127.0.0.1:8501:8501"
+      - "127.0.0.1:${SUPPORTIQ_UI_PORT:-8501}:8501"
   api:
     <<: *runtime
     command: ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${SUPPORTIQ_API_PORT:-8000}:8000"
 volumes:
   knowledge:
   postgres:

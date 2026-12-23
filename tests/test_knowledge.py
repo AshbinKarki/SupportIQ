@@ -68,3 +68,12 @@ class KnowledgeTest(unittest.TestCase):
             writer.write(root / "printer.pdf")
             ingest(db, root)
             self.assertEqual(search(db, "printer")[0][1:], ("printer.pdf@v1", "Printer queue"))
+
+    def test_preview_is_text_only_and_bounded(self):
+        from knowledge import preview_upload
+
+        self.assertEqual(preview_upload("a.html", b"<main>Printer</main><script>noise</script>"), "Printer")
+        for name, payload in [("a.txt", b"x"*131073), ("a.md", b"a\0b"), ("a.pdf", b"untested"),
+                              ("a.txt", b"\xff"), ("a.html", b"<style>hidden</style>")]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                preview_upload(name, payload)

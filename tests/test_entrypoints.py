@@ -53,7 +53,7 @@ class EntryPoints(unittest.TestCase):
                     self.assertFalse(ui.exception)
             ui.radio[0].set_value("Knowledge base").run()
             ui.text_input[0].set_value("MFA prompts").run()
-            self.assertIn("mfa.md@v1", ui.expander[0].label)
+            self.assertIn("mfa.md@v1", [e.label for e in ui.expander])
         finally:
             cache_resource.clear()
             import gc

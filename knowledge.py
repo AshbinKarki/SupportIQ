@@ -114,3 +114,25 @@ if __name__ == "__main__":
         ingest(connection, ROOT)
         results = search(connection, args.query)
         print("\n".join(f"[{ref}]\n{body}" for _, ref, body in results) or "No matching evidence.")
+
+def preview_upload(name, payload):
+    """Preview an untrusted text runbook; never write a user upload to the search corpus."""
+    if len(payload) > 128 * 1024:
+        raise ValueError("Preview is limited to 128 KiB")
+    suffix = Path(name).suffix.casefold()
+    if suffix not in {".md", ".txt", ".html"}:
+        raise ValueError("Use a Markdown, plain text or HTML file")
+    try:
+        text = payload.decode("utf-8-sig")
+    except UnicodeError as exc:
+        raise ValueError("Use a UTF-8 text file") from exc
+    if any(ord(ch) < 32 and ch not in "\n\r\t" for ch in text):
+        raise ValueError("Binary content is not supported")
+    if suffix == ".html":
+        parser = VisibleText()
+        parser.feed(text)
+        parser.close()
+        text = "\n".join(parser.parts)
+    if not text.strip():
+        raise ValueError("No visible text to preview")
+    return text.strip()
