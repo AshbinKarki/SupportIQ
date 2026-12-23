@@ -88,4 +88,4 @@ Install the optional requirements-training.txt into the project venv. Run script
 
 **Limitations and next improvements.** The routing target (90%) and classifier target (0.85 macro-F1) were missed. Before changing either, obtain a separate, licensed development split with more minority-class examples and representative network symptoms. The local model sometimes quotes the right runbook but omits the requested instruction; evaluate evidence selection and abstention separately on new prompts. Anonymous bearer sessions, per-worker limits and the small load probe are not enterprise SSO, distributed throttling or a production capacity estimate.
 
-Original code and runbooks: [MIT license](LICENSE). Training data: CC BY 4.0 with attribution and exclusions in [data provenance](data/SOURCES.md). Third-party models retain their own licenses. The [portfolio notes](docs/PORTFOLIO.md) include four measured resume bullets and 25 interview questions with answers.
+Original code and runbooks: [MIT license](LICENSE). Training data: CC BY 4.0 with attribution and exclusions in [data provenance](data/SOURCES.md). Third-party models retain their own licenses. 
